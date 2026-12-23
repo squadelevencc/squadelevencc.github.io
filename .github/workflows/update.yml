@@ -1,13 +1,11 @@
-name: Update dashboard
+name: Update website
 
 on:
   push:
-    paths:
-      - "squad-data.json"   # runs when you upload a new squad-data.json
-      - "config.json"
-      - "template.html"
-      - "build.py"
-      - "bookmarklet.js"
+    branches: [main]
+    paths-ignore:
+      - "data/**"           # the bot's own data commits don't need another run
+      - "README.md"
   workflow_dispatch:        # adds a "Run workflow" button in the Actions tab
 
 permissions:
@@ -16,7 +14,7 @@ permissions:
   id-token: write
 
 concurrency:
-  group: dashboard
+  group: website
   cancel-in-progress: false
 
 jobs:
@@ -29,14 +27,14 @@ jobs:
           python-version: "3.12"
       - name: Install
         run: pip install beautifulsoup4 lxml
-      - name: Import uploaded data and build the page
+      - name: Import uploaded data and build the site
         run: |
           python import_bundle.py
           python build.py
       - name: Save imported scorecards
         run: |
-          git config user.name "dashboard-bot"
-          git config user.email "dashboard-bot@users.noreply.github.com"
+          git config user.name "website-bot"
+          git config user.email "website-bot@users.noreply.github.com"
           git add data
           git diff --cached --quiet || git commit -m "Import CricClubs data"
           git push
