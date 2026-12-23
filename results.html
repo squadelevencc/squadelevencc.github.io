@@ -57,7 +57,6 @@ nav.main a[aria-current="page"] { color: var(--on-ink); box-shadow: inset 0 -2px
 
 /* ---------- hero ---------- */
 .hero { background:
-    linear-gradient(115deg, transparent 0 58%, var(--orange) 58% 66%, transparent 66% 67.2%, var(--gold) 67.2% 68.2%, transparent 68.2%),
     var(--ink);
   color: var(--on-ink); padding: 56px 0 64px; overflow: hidden; position: relative; }
 .hero::before { content: ""; position: absolute; width: 620px; height: 620px; left: -170px; top: -120px;
@@ -150,7 +149,7 @@ section.block { padding: 46px 0 6px; }
 .sponsor { height: 90px; display: grid; place-items: center; font-weight: 700; color: var(--muted); }
 
 /* join band + footer */
-.join { margin-top: 50px; color: var(--on-ink); background: linear-gradient(115deg, transparent 0 72%, var(--orange) 72% 80%, transparent 80% 81%, var(--gold) 81% 81.8%, transparent 81.8%), var(--ink); }
+.join { margin-top: 50px; color: var(--on-ink); background: var(--ink); }
 .join .wrap { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 34px 16px; flex-wrap: wrap; }
 .join h2 { font: 400 42px/1.05 var(--display); margin: 0 0 6px; }
 .join p { margin: 0; font-weight: 500; }
@@ -192,7 +191,7 @@ footer a { color: var(--on-ink); }
 }
 
 /* ---------- squad page ---------- */
-.page-head { background: linear-gradient(115deg, transparent 0 70%, var(--orange) 70% 77%, transparent 77% 78%, var(--gold) 78% 78.8%, transparent 78.8%), var(--ink);
+.page-head { background: var(--ink);
   color: var(--on-ink); padding: 40px 0 36px; }
 .page-head h1 { font: 400 clamp(40px, 6vw, 64px)/1 var(--display); margin: 0; }
 .page-head p { color: var(--on-ink-2); margin: 10px 0 0; }
@@ -274,6 +273,18 @@ tbody tr:hover { background: var(--surface-2); }
 .stats-card { margin-bottom: 16px; }
 @media (max-width: 900px) { .kpis.k5 { grid-template-columns: repeat(4, 1fr); } .kpis.k5 .kpi:last-child { grid-column: 1 / -1; } }
 @media (max-width: 560px) { .kpis.k5 { grid-template-columns: repeat(2, 1fr); } }
+
+/* slanted jersey stripes, drawn as real shapes so the edges are smooth */
+.sash { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 0; }
+.sash::before, .sash::after { content: ""; position: absolute; top: -30%; bottom: -30%; transform: skewX(-25deg); }
+.sash::before { left: var(--sx); width: var(--sw); background: var(--orange); }
+.sash::after { left: calc(var(--sx) + var(--sw) + var(--sg)); width: var(--gw); background: var(--gold); }
+.hero .sash { --sx: 59.6%; --sw: 9.6%; --sg: 18px; --gw: 15px; }
+.page-head .sash { --sx: 71.5%; --sw: 7.5%; --sg: 14px; --gw: 11px; }
+.join .sash { --sx: 73%; --sw: 8.4%; --sg: 13px; --gw: 11px; }
+.page-head, .join { position: relative; overflow: hidden; }
+.page-head .wrap, .join .wrap { position: relative; z-index: 1; }
+@media (max-width: 900px) { .hero .sash, .page-head .sash { display: none; } }
 </style>
 </head>
 <body>
@@ -293,6 +304,7 @@ tbody tr:hover { background: var(--surface-2); }
 </header>
 
 <section class="page-head">
+  <div class="sash" aria-hidden="true"></div>
   <div class="wrap">
     <p class="eyebrow" style="margin:0 0 10px" id="eyebrowText"></p>
     <h1 id="pageTitle"></h1>
