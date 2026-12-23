@@ -408,10 +408,12 @@ def main():
     # Results & stats page, in the website's design.
     stats = {"site": json.loads((ROOT / "site.json").read_text(encoding="utf-8")) if (ROOT / "site.json").exists() else {},
              "matches": matches, "generated": data["generated"], "status": status}
-    page = (ROOT / "results.html").read_text(encoding="utf-8")
-    page = page.replace("/*__DATA__*/null", json.dumps(stats).replace("</", "<\\/")).replace(
-        "__CLUB__", html.escape(stats["site"].get("club_name") or cfg["team_name"]))
-    (SITE / "stats" / "index.html").write_text(page, encoding="utf-8")
+    tpl = (ROOT / "results.html").read_text(encoding="utf-8")
+    for mode, title in (("results", "Results"), ("stats", "Stats")):
+        page = tpl.replace("/*__DATA__*/null", json.dumps({**stats, "mode": mode}).replace("</", "<\\/")).replace(
+            "__CLUB__", html.escape(stats["site"].get("club_name") or cfg["team_name"])).replace("__TITLE__", title)
+        (SITE / mode).mkdir(exist_ok=True)
+        (SITE / mode / "index.html").write_text(page, encoding="utf-8")
     upd = (ROOT / "update.html").read_text(encoding="utf-8")
     (SITE / "update.html").write_text(upd.replace("__BOOKMARKLET__", bookmarklet(cfg).replace("&", "&amp;").replace('"', "&quot;")), encoding="utf-8")
 
@@ -436,7 +438,7 @@ def main():
         elif src.exists():
             shutil.copy(src, SITE / extra)
 
-    print(f"Built the site (home, squad, results & stats, update page) with {len(matches)} matches.")
+    print(f"Built the site (home, squad, results, stats, update page) with {len(matches)} matches.")
     for p in problems:
         print("  check:", p)
 

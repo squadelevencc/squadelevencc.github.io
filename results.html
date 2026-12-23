@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Results &amp; stats · __CLUB__</title>
+<title>__TITLE__ · __CLUB__</title>
 <meta name="description" content="__CLUB__: results, players and stats from CricClubs.">
 <link rel="icon" href="../logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -112,7 +112,6 @@ section.block { padding: 46px 0 6px; }
 /* season */
 .season-nums { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 12px 0 18px; }
 .season-nums div { background: var(--surface-2); border-radius: 6px; padding: 10px 12px; border-top: 2px solid var(--line); }
-.season-nums div:nth-child(2) { border-top-color: var(--gold); }
 .season-nums b { display: block; font: 400 32px/1 var(--display); font-variant-numeric: tabular-nums; }
 .season-nums small { font-size: 12px; color: var(--text-2); text-transform: uppercase; letter-spacing: .06em; }
 .form { display: flex; gap: 5px; flex-wrap: wrap; margin-top: 8px; }
@@ -259,7 +258,6 @@ svg.cols, svg.bars { width: 100%; display: block; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .warn { background: #3a3014; color: #f3dd9c; } }
 .kpis.k5 { grid-template-columns: repeat(4, 1fr) 2fr; }
 .kpis .form { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
-.kpi.won { border-top: 3px solid var(--gold); }
 .tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
 .tabs button { font: inherit; font-size: 14px; font-weight: 600; border: 1px solid var(--line); background: transparent; color: var(--text-2); padding: 7px 14px; border-radius: 4px; cursor: pointer; }
 .tabs button[aria-selected="true"] { background: var(--ink); color: var(--on-ink); border-color: var(--ink); box-shadow: inset 0 -3px 0 var(--orange); }
@@ -286,7 +284,8 @@ tbody tr:hover { background: var(--surface-2); }
     <nav class="main" id="mainNav" aria-label="Main">
       <a href="../">Home</a>
       <a href="../squad/">Squad</a>
-      <a href="./" aria-current="page">Results &amp; stats</a>
+      <a href="../results/" data-mode="results">Results</a>
+      <a href="../stats/" data-mode="stats">Stats</a>
       <a href="../#about" data-needs="about">About</a>
       <a href="../#join" data-needs="contact">Join us</a>
     </nav>
@@ -295,8 +294,8 @@ tbody tr:hover { background: var(--surface-2); }
 
 <section class="page-head">
   <div class="wrap">
-    <p class="eyebrow" style="margin:0 0 10px">Every match since <span id="since"></span></p>
-    <h1>Results &amp; <span style="color:var(--orange)">stats</span></h1>
+    <p class="eyebrow" style="margin:0 0 10px" id="eyebrowText"></p>
+    <h1 id="pageTitle"></h1>
     <p id="updated"></p>
   </div>
 </section>
@@ -309,14 +308,14 @@ tbody tr:hover { background: var(--surface-2); }
   </div>
   <div id="banner"></div>
 
-  <section class="kpis k5" id="kpis"></section>
+  <section class="kpis k5" id="kpis" data-only="results"></section>
 
-  <div class="grid2 stats-card">
+  <div class="grid2 stats-card" data-only="stats">
     <div class="card"><h3 style="font:400 24px/1.1 var(--display);margin:0 0 12px">Top run scorers</h3><svg class="bars" id="chRuns"></svg></div>
     <div class="card"><h3 style="font:400 24px/1.1 var(--display);margin:0 0 12px">Top wicket takers</h3><svg class="bars" id="chWkts"></svg></div>
   </div>
 
-  <div class="card stats-card">
+  <div class="card stats-card" data-only="stats">
     <div class="tabs" role="tablist" id="tabs">
       <button role="tab" data-t="bat" aria-selected="true">Batting</button>
       <button role="tab" data-t="bowl" aria-selected="false">Bowling</button>
@@ -325,8 +324,8 @@ tbody tr:hover { background: var(--surface-2); }
     <div class="scroll"><table id="stats"></table></div>
   </div>
 
-  <div class="card stats-card">
-    <h3 style="font:400 24px/1.1 var(--display);margin:0 0 12px">Results</h3>
+  <div class="card stats-card" data-only="results">
+    <h3 style="font:400 24px/1.1 var(--display);margin:0 0 12px" id="resultsTitle">Matches</h3>
     <div class="scroll"><table class="res-tbl" id="results"></table></div>
   </div>
 </main>
@@ -342,6 +341,9 @@ tbody tr:hover { background: var(--surface-2); }
 <script>
 const DATA = /*__DATA__*/null;
 const SITE = DATA.site || {};
+const MODE = DATA.mode === "stats" ? "stats" : "results";
+document.querySelectorAll("[data-only]").forEach(el => { if (el.dataset.only !== MODE) el.remove(); });
+document.querySelectorAll("[data-mode]").forEach(a => { if (a.dataset.mode === MODE) a.setAttribute("aria-current", "page"); });
 const all = DATA.matches;
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -370,7 +372,8 @@ document.querySelectorAll("[data-needs]").forEach(a => {
   if ((a.dataset.needs === "about" && !hasAbout) || (a.dataset.needs === "contact" && !hasContact)) a.remove();
 });
 const seasons = uniq(all.map(m => m.date.slice(0, 4))).sort().reverse();
-$("#since").textContent = seasons.at(-1) || "";
+$("#eyebrowText").textContent = MODE === "stats" ? "Batting · Bowling · Fielding" : "Every match since " + (seasons.at(-1) || "");
+$("#pageTitle").innerHTML = MODE === "stats" ? 'Player <span style="color:var(--orange)">stats</span>' : 'Match <span style="color:var(--orange)">results</span>';
 const upd = DATA.status?.time || DATA.generated;
 $("#updated").textContent = `${all.length} matches · updated ${new Date(upd).toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" })} from CricClubs`;
 const failed = (DATA.status?.sources || []).filter(s => s.error);
@@ -420,7 +423,7 @@ function kpis(ms) {
   const c = k => ms.filter(m => m.result === k).length;
   const W = c("W"), L = c("L"), decided = W + L;
   const form = [...ms].slice(0, 10).reverse().map(m => `<span class="chip ${m.result}" title="${esc(shortTeam(m.opponent))}">${m.result}</span>`).join("");
-  $("#kpis").innerHTML = [["Played", ms.length, ""], ["Won", W, "won"], ["Lost", L, ""], ["Win rate", decided ? Math.round(W / decided * 100) + "%" : "–", ""]]
+  $("#kpis").innerHTML = [["Played", ms.length, ""], ["Won", W, ""], ["Lost", L, ""], ["Win rate", decided ? Math.round(W / decided * 100) + "%" : "–", ""]]
     .map(([k, v, cl]) => `<div class="kpi ${cl}"><small>${k}</small><b>${v}</b></div>`).join("") +
     `<div class="kpi"><small>Last ${Math.min(10, ms.length)} · oldest → newest</small><div class="form">${form || "–"}</div></div>`;
 }
@@ -483,7 +486,7 @@ function statsTable() {
     (rateCol ? `<caption style="caption-side:bottom;text-align:left;font-size:12px;color:var(--muted);padding-top:8px">Ranked: bowlers with 10+ overs. Bowlers with fewer overs are listed after them.</caption>` : "");
   $("#stats").querySelectorAll("th").forEach(th => th.onclick = () => { sortCol = +th.dataset.i; statsTable(); });
 }
-$("#tabs").querySelectorAll("button").forEach(b => b.onclick = () => {
+if ($("#tabs")) $("#tabs").querySelectorAll("button").forEach(b => b.onclick = () => {
   $("#tabs").querySelectorAll("button").forEach(x => x.setAttribute("aria-selected", x === b));
   tab = b.dataset.t; sortCol = DEFAULT_SORT[tab]; statsTable();
 });
@@ -502,14 +505,18 @@ function results(ms) {
 // ---------- draw everything ----------
 function render() {
   const ms = filtered();
+  if (MODE === "results") {
+    kpis(ms);
+    results(ms);
+    $("#resultsTitle").textContent = `${ms.length} match${ms.length === 1 ? "" : "es"}`;
+    return;
+  }
   current = players(ms);
-  kpis(ms);
   bars($("#chRuns"), [...current].filter(p => p.runs).sort((a, b) => b.runs - a.runs).slice(0, 8), p => p.runs,
     p => `<b>${esc(p.name)}</b><br>${p.runs} runs · ${p.inn} inns · avg ${fmt(p.avg)} · SR ${fmt(p.sr, 0)}`);
   bars($("#chWkts"), [...current].filter(p => p.wk).sort((a, b) => b.wk - a.wk || (a.econ ?? 99) - (b.econ ?? 99)).slice(0, 8), p => p.wk,
     p => `<b>${esc(p.name)}</b><br>${p.wk} wkts · ${overs(p.bb)} ov · econ ${fmt(p.econ, 2)}`);
   statsTable();
-  results(ms);
 }
 render();
 addEventListener("resize", () => { clearTimeout(window._rt); window._rt = setTimeout(render, 150); });

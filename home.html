@@ -112,7 +112,6 @@ section.block { padding: 46px 0 6px; }
 /* season */
 .season-nums { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 12px 0 18px; }
 .season-nums div { background: var(--surface-2); border-radius: 6px; padding: 10px 12px; border-top: 2px solid var(--line); }
-.season-nums div:nth-child(2) { border-top-color: var(--gold); }
 .season-nums b { display: block; font: 400 32px/1 var(--display); font-variant-numeric: tabular-nums; }
 .season-nums small { font-size: 12px; color: var(--text-2); text-transform: uppercase; letter-spacing: .06em; }
 .form { display: flex; gap: 5px; flex-wrap: wrap; margin-top: 8px; }
@@ -201,7 +200,8 @@ footer a { color: var(--on-ink); }
     <nav class="main" id="mainNav" aria-label="Main">
       <a href="./" aria-current="page">Home</a>
       <a href="squad/">Squad</a>
-      <a href="stats/">Results &amp; stats</a>
+      <a href="results/">Results</a>
+      <a href="stats/">Stats</a>
       <a href="#about" data-needs="about">About</a>
       <a href="#join" data-needs="contact">Join us</a>
     </nav>
@@ -217,8 +217,9 @@ footer a { color: var(--on-ink); }
       <div class="chips" id="leagueChips"></div>
       <div class="hero-stats" id="heroStats"></div>
       <div class="btns">
-        <a class="btn primary" href="stats/">Results &amp; stats</a>
+        <a class="btn primary" href="results/">Results</a>
         <a class="btn ghost" href="squad/">Meet the squad</a>
+        <a class="btn ghost" href="stats/">Stats</a>
       </div>
     </div>
     <img class="crest" src="logo.png" alt="">
@@ -229,7 +230,7 @@ footer a { color: var(--on-ink); }
   <section class="block">
     <div class="wrap grid2">
       <div>
-        <div class="sec-head"><h2>Latest <span>result</span></h2><a href="stats/">All results →</a></div>
+        <div class="sec-head"><h2>Latest <span>result</span></h2><a href="results/">All results →</a></div>
         <div class="card" id="latest"></div>
       </div>
       <div>
@@ -241,14 +242,14 @@ footer a { color: var(--on-ink); }
 
   <section class="block">
     <div class="wrap">
-      <div class="sec-head"><h2>Top <span>performers</span> <span id="perfYear" style="color:var(--text-2)"></span></h2><a href="squad/">Every player →</a></div>
+      <div class="sec-head"><h2>Top <span>performers</span> <span id="perfYear" style="color:var(--text-2)"></span></h2><a href="stats/">Full stats →</a></div>
       <div class="perf" id="perf"></div>
     </div>
   </section>
 
   <section class="block">
     <div class="wrap">
-      <div class="sec-head"><h2>Recent <span>matches</span></h2><a href="stats/">All results →</a></div>
+      <div class="sec-head"><h2>Recent <span>matches</span></h2><a href="results/">All results →</a></div>
       <div class="card" style="padding:6px 16px"><ul class="res" id="recent"></ul></div>
     </div>
   </section>
