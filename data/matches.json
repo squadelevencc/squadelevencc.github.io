@@ -1,5 +1,1276 @@
 [
  {
+  "id": "farmingtoncc_7133",
+  "url": "https://cricclubs.com/farmingtoncc/viewScorecard.do?matchId=7133&clubId=27071",
+  "league": "Farmington CC",
+  "series": "Quik V",
+  "date": "2026-12-20",
+  "opponent": "Kanyaraasi CC",
+  "batted_first": false,
+  "result": "L",
+  "margin": "by 39 Runs",
+  "us": {
+   "r": 72,
+   "w": 9,
+   "o": 15.0
+  },
+  "them": {
+   "r": 111,
+   "w": 9,
+   "o": 15.5
+  },
+  "batting": [
+   {
+    "name": "Srikanth Jaina",
+    "r": 1,
+    "b": 3,
+    "f4": 0,
+    "f6": 0,
+    "out": true,
+    "dis": "c \u2020 Anil B b Manoj K"
+   },
+   {
+    "name": "Syam Kuramsetti",
+    "r": 12,
+    "b": 11,
+    "f4": 0,
+    "f6": 1,
+    "out": true,
+    "dis": "c Akhil Reddy T b Sri Harsha rag N"
+   },
+   {
+    "name": "Mani Rathnam Thigulla",
+    "r": 3,
+    "b": 5,
+    "f4": 0,
+    "f6": 0,
+    "out": true,
+    "dis": "b Manoj K"
+   },
+   {
+    "name": "Ajith Kumaar Ayna Sankar",
+    "r": 8,
+    "b": 15,
+    "f4": 0,
+    "f6": 0,
+    "out": true,
+    "dis": "b Sandeep V"
+   },
+   {
+    "name": "Ashok Kumar Kotagari",
+    "r": 0,
+    "b": 2,
+    "f4": 0,
+    "f6": 0,
+    "out": true,
+    "dis": "c \u2020 Anil B b Sri Harsha rag N"
+   },
+   {
+    "name": "Naveen Nishanth Nagarajan",
+    "r": 10,
+    "b": 17,
+    "f4": 0,
+    "f6": 0,
+    "out": true,
+    "dis": "c \u2020 Anil B b Anish K"
+   },
+   {
+    "name": "Sriram Kumar Maddu",
+    "r": 3,
+    "b": 8,
+    "f4": 0,
+    "f6": 0,
+    "out": true,
+    "dis": "b Sandeep V"
+   },
+   {
+    "name": "Mithun Dama",
+    "r": 9,
+    "b": 12,
+    "f4": 0,
+    "f6": 1,
+    "out": true,
+    "dis": "c \u2020 Arun T b Manoj K"
+   },
+   {
+    "name": "Gowtham Reddy Cheedepudi",
+    "r": 8,
+    "b": 15,
+    "f4": 1,
+    "f6": 0,
+    "out": false,
+    "dis": "not out"
+   },
+   {
+    "name": "Lochan Akkaraju",
+    "r": 3,
+    "b": 4,
+    "f4": 0,
+    "f6": 0,
+    "out": true,
+    "dis": "c&b Anil B"
+   }
+  ],
+  "bowling": [
+   {
+    "name": "Gowtham Reddy Cheedepudi",
+    "o": 3.5,
+    "m": 0,
+    "r": 12,
+    "w": 3
+   },
+   {
+    "name": "Mithun Dama",
+    "o": 2.0,
+    "m": 0,
+    "r": 27,
+    "w": 0
+   },
+   {
+    "name": "Mani Rathnam Thigulla",
+    "o": 4.0,
+    "m": 0,
+    "r": 35,
+    "w": 0
+   },
+   {
+    "name": "Syam Kuramsetti",
+    "o": 3.0,
+    "m": 0,
+    "r": 14,
+    "w": 2
+   },
+   {
+    "name": "Ajith Kumaar Ayna Sankar",
+    "o": 3.0,
+    "m": 0,
+    "r": 22,
+    "w": 2
+   }
+  ],
+  "dnb": [],
+  "fielding": [
+   {
+    "name": "Sriram Kumar Maddu",
+    "ct": 1,
+    "st": 0,
+    "ro": 0
+   },
+   {
+    "name": "Naveen Nishanth Nagarajan",
+    "ct": 1,
+    "st": 0,
+    "ro": 0
+   },
+   {
+    "name": "Srikanth Jaina",
+    "ct": 1,
+    "st": 0,
+    "ro": 0
+   },
+   {
+    "name": "Mani Rathnam Thigulla",
+    "ct": 0,
+    "st": 0,
+    "ro": 1
+   },
+   {
+    "name": "Ashok Kumar Kotagari",
+    "ct": 3,
+    "st": 0,
+    "ro": 0
+   },
+   {
+    "name": "Gowtham Reddy Cheedepudi",
+    "ct": 0,
+    "st": 0,
+    "ro": 1
+   }
+  ]
+ },
+ {
+  "id": "farmingtoncc_7115",
+  "url": "https://cricclubs.com/farmingtoncc/viewScorecard.do?matchId=7115&clubId=27071",
+  "league": "Farmington CC",
+  "series": "FCC Colors Trophy 2026 - Contenders",
+  "date": "2026-12-11",
+  "opponent": "Lyon Riders",
+  "batted_first": true,
+  "result": "L",
+  "margin": "by 7 Wickets",
+  "us": {
+   "r": 121,
+   "w": 5,
+   "o": 20.0
+  },
+  "them": {
+   "r": 122,
+   "w": 3,
+   "o": 14.0
+  },
+  "batting": [
+   {
+    "name": "Sreekanth Reddy Kypa",
+    "r": 20,
+    "b": 18,
+    "f4": 2,
+    "f6": 1,
+    "out": true,
+    "dis": "b AKSHAY R"
+   },
+   {
+    "name": "Srikanth Jaina",
+    "r": 38,
+    "b": 47,
+    "f4": 2,
+    "f6": 2,
+    "out": true,
+    "dis": "run out ( Vivek Varma R / Arun T )"
+   },
+   {
+    "name": "Mahesh Peddiredla",
+    "r": 0,
+    "b": 2,
+    "f4": 0,
+    "f6": 0,
+    "out": true,
+    "dis": "c \u2020 Arun T b AKSHAY R"
+   },
+   {
+    "name": "Raja Vasamsetty",
+    "r": 29,
+    "b": 30,
+    "f4": 3,
+    "f6": 1,
+    "out": true,
+    "dis": "b Sathish M"
+   },
+   {
+    "name": "Ajith Kumaar Ayna Sankar",
+    "r": 14,
+    "b": 13,
+    "f4": 0,
+    "f6": 1,
+    "out": true,
+    "dis": "c \u2020 Arun T b AKSHAY R"
+   },
+   {
+    "name": "Mithun Dama",
+    "r": 7,
+    "b": 4,
+    "f4": 0,
+    "f6": 1,
+    "out": false,
+    "dis": "not out"
+   },
+   {
+    "name": "Ashok Kumar Kotagari",
+    "r": 7,
+    "b": 6,
+    "f4": 0,
+    "f6": 0,
+    "out": false,
+    "dis": "not out"
+   }
+  ],
+  "bowling": [
+   {
+    "name": "Gowtham Reddy Cheedepudi",
+    "o": 3.0,
+    "m": 0,
+    "r": 31,
+    "w": 1
+   },
+   {
+    "name": "Mithun Dama",
+    "o": 4.0,
+    "m": 0,
+    "r": 28,
+    "w": 0
+   },
+   {
+    "name": "Sreekanth Reddy Kypa",
+    "o": 1.0,
+    "m": 0,
+    "r": 19,
+    "w": 0
+   },
+   {
+    "name": "Raja Vasamsetty",
+    "o": 1.0,
+    "m": 0,
+    "r": 11,
+    "w": 0
+   },
+   {
+    "name": "Mahesh Peddiredla",
+    "o": 3.0,
+    "m": 0,
+    "r": 15,
+    "w": 1
+   },
+   {
+    "name": "Ajith Kumaar Ayna Sankar",
+    "o": 2.0,
+    "m": 0,
+    "r": 18,
+    "w": 1
+   }
+  ],
+  "dnb": [
+   "Lochan Akkaraju",
+   "Sai Thota",
+   "Sriram Kumar Maddu",
+   "Gowtham P",
+   "Gowtham Reddy Cheedepudi"
+  ],
+  "fielding": [
+   {
+    "name": "Gowtham P",
+    "ct": 1,
+    "st": 0,
+    "ro": 0
+   },
+   {
+    "name": "Ashok Kumar Kotagari",
+    "ct": 1,
+    "st": 0,
+    "ro": 0
+   }
+  ]
+ },
+ {
+  "id": "farmingtoncc_7109",
+  "url": "https://cricclubs.com/farmingtoncc/viewScorecard.do?matchId=7109&clubId=27071",
+  "league": "Farmington CC",
+  "series": "Quik V",
+  "date": "2026-12-05",
+  "opponent": "Michigan Rising Stars",
+  "batted_first": true,
+  "result": "W",
+  "margin": "by 40 Runs",
+  "us": {
+   "r": 73,
+   "w": 9,
+   "o": 15.2
+  },
+  "them": {
+   "r": 33,
+   "w": 9,
+   "o": 10.5
+  },
+  "batting": [
+   {
+    "name": "Srikanth Jaina",
+    "r": 23,
+    "b": 37,
+    "f4": 0,
+    "f6": 2,
+    "out": true,
+    "dis": "c Saad F b Khurram A"
+   },
+   {
+    "name": "Raja Vasamsetty",
+    "r": 0,
+    "b": 3,
+    "f4": 0,
+    "f6": 0,
+    "out": true,
+    "dis": "b Khurram A"
+   },
+   {
+    "name": "Sreekanth Reddy Kypa",
+    "r": 17,
+    "b": 14,
+    "f4": 1,
+    "f6": 1,
+    "out": true,
+    "dis": "b Mohammad U"
+   },
+   {
+    "name": "Sai Thota",
+    "r": 0,
+    "b": 1,
+    "f4": 0,
+    "f6": 0,
+    "out": true,
+    "dis": "b Mohammad U"
+   },
+   {
+    "name": "Gowtham P",
+    "r": 0,
+    "b": 2,
+    "f4": 0,
+    "f6": 0,
+    "out": true,
+    "dis": "b Saad F"
+   },
+   {
+    "name": "Ashok Kumar Kotagari",
+    "r": 3,
+    "b": 8,
+    "f4": 0,
+    "f6": 0,
+    "out": true,
+    "dis": "b Saad F"
+   },
+   {
+    "name": "Mithun Dama",
+    "r": 5,
+    "b": 7,
+    "f4": 0,
+    "f6": 0,
+    "out": true,
+    "dis": "b Mohammad U"
+   },
+   {
+    "name": "Sriram Kumar Maddu",
+    "r": 11,
+    "b": 18,
+    "f4": 0,
+    "f6": 1,
+    "out": false,
+    "dis": "not out"
+   },
+   {
+    "name": "Srikanth Boyina",
+    "r": 0,
+    "b": 1,
+    "f4": 0,
+    "f6": 0,
+    "out": true,
+    "dis": "lbw b Saad F"
+   },
+   {
+    "name": "Lochan Akkaraju",
+    "r": 1,
+    "b": 8,
+    "f4": 0,
+    "f6": 0,
+    "out": true,
+    "dis": "b Saad F"
+   }
+  ],
+  "bowling": [
+   {
+    "name": "Mithun Dama",
+    "o": 3.0,
+    "m": 0,
+    "r": 13,
+    "w": 1
+   },
+   {
+    "name": "Sreekanth Reddy Kypa",
+    "o": 3.5,
+    "m": 0,
+    "r": 10,
+    "w": 4
+   },
+   {
+    "name": "Raja Vasamsetty",
+    "o": 3.0,
+    "m": 1,
+    "r": 3,
+    "w": 3
+   },
+   {
+    "name": "Lochan Akkaraju",
+    "o": 1.0,
+    "m": 0,
+    "r": 7,
+    "w": 0
+   }
+  ],
+  "dnb": [],
+  "fielding": [
+   {
+    "name": "Raja Vasamsetty",
+    "ct": 0,
+    "st": 0,
+    "ro": 1
+   },
+   {
+    "name": "Mithun Dama",
+    "ct": 1,
+    "st": 0,
+    "ro": 0
+   },
+   {
+    "name": "Srikanth Jaina",
+    "ct": 1,
+    "st": 0,
+    "ro": 0
+   },
+   {
+    "name": "Gowtham P",
+    "ct": 1,
+    "st": 0,
+    "ro": 0
+   }
+  ]
+ },
+ {
+  "id": "farmingtoncc_7107",
+  "url": "https://cricclubs.com/farmingtoncc/viewScorecard.do?matchId=7107&clubId=27071",
+  "league": "Farmington CC",
+  "series": "FCC Colors Trophy 2026 - Contenders",
+  "date": "2026-12-04",
+  "opponent": "Aadukalam Cricket Club",
+  "batted_first": false,
+  "result": "W",
+  "margin": "by 5 Wickets",
+  "us": {
+   "r": 93,
+   "w": 5,
+   "o": 14.3
+  },
+  "them": {
+   "r": 92,
+   "w": 10,
+   "o": 20.0
+  },
+  "batting": [
+   {
+    "name": "Srikanth Jaina",
+    "r": 9,
+    "b": 14,
+    "f4": 1,
+    "f6": 0,
+    "out": true,
+    "dis": "lbw b Preyash P"
+   },
+   {
+    "name": "Sreekanth Reddy Kypa",
+    "r": 0,
+    "b": 1,
+    "f4": 0,
+    "f6": 0,
+    "out": true,
+    "dis": "c \u2020 Darsh P b Ravichandra T"
+   },
+   {
+    "name": "Mahesh Peddiredla",
+    "r": 37,
+    "b": 34,
+    "f4": 3,
+    "f6": 1,
+    "out": false,
+    "dis": "not out"
+   },
+   {
+    "name": "Raja Vasamsetty",
+    "r": 21,
+    "b": 20,
+    "f4": 1,
+    "f6": 2,
+    "out": true,
+    "dis": "c Aditya A b Ravichandra T"
+   },
+   {
+    "name": "Ashok Kumar Kotagari",
+    "r": 8,
+    "b": 10,
+    "f4": 0,
+    "f6": 0,
+    "out": true,
+    "dis": "c Ravichandra T b Sagar D"
+   },
+   {
+    "name": "Gowtham P",
+    "r": 0,
+    "b": 1,
+    "f4": 0,
+    "f6": 0,
+    "out": true,
+    "dis": "b Sagar D"
+   },
+   {
+    "name": "Naveen Jagadeesan",
+    "r": 10,
+    "b": 7,
+    "f4": 0,
+    "f6": 1,
+    "out": false,
+    "dis": "not out"
+   }
+  ],
+  "bowling": [
+   {
+    "name": "Gowtham Reddy Cheedepudi",
+    "o": 4.0,
+    "m": 0,
+    "r": 21,
+    "w": 2
+   },
+   {
+    "name": "Mithun Dama",
+    "o": 4.0,
+    "m": 2,
+    "r": 6,
+    "w": 1
+   },
+   {
+    "name": "Sreekanth Reddy Kypa",
+    "o": 4.0,
+    "m": 0,
+    "r": 26,
+    "w": 1
+   },
+   {
+    "name": "Mahesh Peddiredla",
+    "o": 4.0,
+    "m": 0,
+    "r": 16,
+    "w": 1
+   },
+   {
+    "name": "Ajith Kumaar Ayna Sankar",
+    "o": 2.0,
+    "m": 0,
+    "r": 11,
+    "w": 1
+   },
+   {
+    "name": "Raja Vasamsetty",
+    "o": 2.0,
+    "m": 0,
+    "r": 11,
+    "w": 1
+   }
+  ],
+  "dnb": [
+   "Lochan Akkaraju",
+   "Sriram Kumar Maddu",
+   "Ajith Kumaar Ayna Sankar",
+   "Gowtham Reddy Cheedepudi",
+   "Mithun Dama"
+  ],
+  "fielding": [
+   {
+    "name": "Gowtham P",
+    "ct": 3,
+    "st": 0,
+    "ro": 0
+   },
+   {
+    "name": "Mithun Dama",
+    "ct": 1,
+    "st": 0,
+    "ro": 0
+   },
+   {
+    "name": "Mahesh Peddiredla",
+    "ct": 1,
+    "st": 0,
+    "ro": 0
+   },
+   {
+    "name": "Srikanth Jaina",
+    "ct": 0,
+    "st": 0,
+    "ro": 1
+   },
+   {
+    "name": "Sriram Kumar Maddu",
+    "ct": 0,
+    "st": 0,
+    "ro": 1
+   },
+   {
+    "name": "Gowtham Reddy Cheedepudi",
+    "ct": 0,
+    "st": 0,
+    "ro": 1
+   }
+  ]
+ },
+ {
+  "id": "farmingtoncc_7098",
+  "url": "https://cricclubs.com/farmingtoncc/viewScorecard.do?matchId=7098&clubId=27071",
+  "league": "Farmington CC",
+  "series": "FCC Colors Trophy 2026 - Contenders",
+  "date": "2026-11-20",
+  "opponent": "Farmington Stars",
+  "batted_first": false,
+  "result": "W",
+  "margin": "by 8 Wickets",
+  "us": {
+   "r": 120,
+   "w": 2,
+   "o": 11.4
+  },
+  "them": {
+   "r": 117,
+   "w": 5,
+   "o": 20.0
+  },
+  "batting": [
+   {
+    "name": "Srikanth Jaina",
+    "r": 35,
+    "b": 31,
+    "f4": 4,
+    "f6": 2,
+    "out": true,
+    "dis": "b Maqsood A"
+   },
+   {
+    "name": "Sreekanth Reddy Kypa",
+    "r": 22,
+    "b": 8,
+    "f4": 5,
+    "f6": 0,
+    "out": true,
+    "dis": "c \u2020 Fayed Mohammed A b Muneer K"
+   },
+   {
+    "name": "Mahesh Peddiredla",
+    "r": 53,
+    "b": 28,
+    "f4": 7,
+    "f6": 2,
+    "out": false,
+    "dis": "not out"
+   },
+   {
+    "name": "Ashok Kumar Kotagari",
+    "r": 3,
+    "b": 4,
+    "f4": 0,
+    "f6": 0,
+    "out": false,
+    "dis": "not out"
+   }
+  ],
+  "bowling": [
+   {
+    "name": "Gowtham Reddy Cheedepudi",
+    "o": 4.0,
+    "m": 0,
+    "r": 36,
+    "w": 1
+   },
+   {
+    "name": "Mithun Dama",
+    "o": 4.0,
+    "m": 0,
+    "r": 26,
+    "w": 0
+   },
+   {
+    "name": "Sreekanth Reddy Kypa",
+    "o": 4.0,
+    "m": 0,
+    "r": 16,
+    "w": 2
+   },
+   {
+    "name": "Mahesh Peddiredla",
+    "o": 4.0,
+    "m": 0,
+    "r": 18,
+    "w": 1
+   },
+   {
+    "name": "Raja Vasamsetty",
+    "o": 4.0,
+    "m": 0,
+    "r": 21,
+    "w": 1
+   }
+  ],
+  "dnb": [
+   "Raja Vasamsetty",
+   "Pavan K Reddy Yannam",
+   "Sriram Kumar Maddu",
+   "Gowtham P",
+   "Srikanth Boyina",
+   "Gowtham Reddy Cheedepudi",
+   "Mithun Dama",
+   "Naveen Jagadeesan"
+  ],
+  "fielding": [
+   {
+    "name": "Gowtham P",
+    "ct": 2,
+    "st": 0,
+    "ro": 0
+   },
+   {
+    "name": "Gowtham Reddy Cheedepudi",
+    "ct": 1,
+    "st": 0,
+    "ro": 0
+   }
+  ]
+ },
+ {
+  "id": "farmingtoncc_7087",
+  "url": "https://cricclubs.com/farmingtoncc/viewScorecard.do?matchId=7087&clubId=27071",
+  "league": "Farmington CC",
+  "series": "FCC Colors Trophy 2026 - Contenders",
+  "date": "2026-11-13",
+  "opponent": "Detroit Eagles",
+  "batted_first": false,
+  "result": "W",
+  "margin": "by 6 Wickets",
+  "us": {
+   "r": 149,
+   "w": 4,
+   "o": 17.4
+  },
+  "them": {
+   "r": 145,
+   "w": 9,
+   "o": 20.0
+  },
+  "batting": [
+   {
+    "name": "Srikanth Jaina",
+    "r": 24,
+    "b": 18,
+    "f4": 4,
+    "f6": 0,
+    "out": true,
+    "dis": "b Sai S"
+   },
+   {
+    "name": "Sreekanth Reddy Kypa",
+    "r": 12,
+    "b": 11,
+    "f4": 2,
+    "f6": 0,
+    "out": true,
+    "dis": "c \u2020 Deepu P b Nikhil reddy V"
+   },
+   {
+    "name": "Raja Vasamsetty",
+    "r": 68,
+    "b": 37,
+    "f4": 8,
+    "f6": 4,
+    "out": true,
+    "dis": "c \u2020 Deepu P b Nikhil reddy V"
+   },
+   {
+    "name": "Naveen Jagadeesan",
+    "r": 32,
+    "b": 33,
+    "f4": 1,
+    "f6": 2,
+    "out": false,
+    "dis": "not out"
+   },
+   {
+    "name": "Mithun Dama",
+    "r": 2,
+    "b": 5,
+    "f4": 0,
+    "f6": 0,
+    "out": true,
+    "dis": "b Varun Sai M"
+   },
+   {
+    "name": "Srikanth Boyina",
+    "r": 1,
+    "b": 2,
+    "f4": 0,
+    "f6": 0,
+    "out": false,
+    "dis": "not out"
+   }
+  ],
+  "bowling": [
+   {
+    "name": "Gowtham Reddy Cheedepudi",
+    "o": 4.0,
+    "m": 0,
+    "r": 34,
+    "w": 0
+   },
+   {
+    "name": "Mithun Dama",
+    "o": 4.0,
+    "m": 0,
+    "r": 31,
+    "w": 2
+   },
+   {
+    "name": "Sreekanth Reddy Kypa",
+    "o": 4.0,
+    "m": 0,
+    "r": 22,
+    "w": 3
+   },
+   {
+    "name": "Sriram Kumar Maddu",
+    "o": 1.0,
+    "m": 0,
+    "r": 12,
+    "w": 0
+   },
+   {
+    "name": "Raja Vasamsetty",
+    "o": 4.0,
+    "m": 0,
+    "r": 19,
+    "w": 4
+   },
+   {
+    "name": "Lochan Akkaraju",
+    "o": 2.0,
+    "m": 0,
+    "r": 14,
+    "w": 0
+   },
+   {
+    "name": "Pavan K Reddy Yannam",
+    "o": 1.0,
+    "m": 0,
+    "r": 13,
+    "w": 0
+   }
+  ],
+  "dnb": [
+   "Lochan Akkaraju",
+   "Sai Thota",
+   "Pavan K Reddy Yannam",
+   "Sriram Kumar Maddu",
+   "Gowtham Reddy Cheedepudi",
+   "Ashok Kumar Kotagari"
+  ],
+  "fielding": [
+   {
+    "name": "Raja Vasamsetty",
+    "ct": 3,
+    "st": 0,
+    "ro": 0
+   }
+  ]
+ },
+ {
+  "id": "farmingtoncc_7084",
+  "url": "https://cricclubs.com/farmingtoncc/viewScorecard.do?matchId=7084&clubId=27071",
+  "league": "Farmington CC",
+  "series": "Quik V",
+  "date": "2026-11-13",
+  "opponent": "Braves",
+  "batted_first": false,
+  "result": "W",
+  "margin": "by 9 Wickets",
+  "us": {
+   "r": 48,
+   "w": 0,
+   "o": 7.5
+  },
+  "them": {
+   "r": 45,
+   "w": 8,
+   "o": 12.5
+  },
+  "batting": [
+   {
+    "name": "Srikanth Jaina",
+    "r": 28,
+    "b": 23,
+    "f4": 1,
+    "f6": 2,
+    "out": false,
+    "dis": "not out"
+   },
+   {
+    "name": "Raja Vasamsetty",
+    "r": 17,
+    "b": 24,
+    "f4": 0,
+    "f6": 0,
+    "out": false,
+    "dis": "not out"
+   }
+  ],
+  "bowling": [
+   {
+    "name": "Mithun Dama",
+    "o": 3.0,
+    "m": 0,
+    "r": 6,
+    "w": 1
+   },
+   {
+    "name": "Gowtham Reddy Cheedepudi",
+    "o": 2.0,
+    "m": 0,
+    "r": 8,
+    "w": 1
+   },
+   {
+    "name": "Sreekanth Reddy Kypa",
+    "o": 2.0,
+    "m": 0,
+    "r": 5,
+    "w": 1
+   },
+   {
+    "name": "Lochan Akkaraju",
+    "o": 1.5,
+    "m": 0,
+    "r": 12,
+    "w": 2
+   },
+   {
+    "name": "Sriram Kumar Maddu",
+    "o": 2.0,
+    "m": 1,
+    "r": 8,
+    "w": 1
+   },
+   {
+    "name": "Saketh Perala",
+    "o": 2.0,
+    "m": 0,
+    "r": 5,
+    "w": 0
+   }
+  ],
+  "dnb": [
+   "Lochan Akkaraju",
+   "Sai Thota",
+   "Saketh Perala",
+   "Naveen Nishanth Nagarajan",
+   "Sriram Kumar Maddu",
+   "Sreekanth Reddy Kypa",
+   "Gowtham Reddy Cheedepudi",
+   "Mithun Dama"
+  ],
+  "fielding": [
+   {
+    "name": "Mithun Dama",
+    "ct": 0,
+    "st": 0,
+    "ro": 1
+   },
+   {
+    "name": "Saketh Perala",
+    "ct": 1,
+    "st": 0,
+    "ro": 0
+   },
+   {
+    "name": "Sai Thota",
+    "ct": 1,
+    "st": 0,
+    "ro": 0
+   },
+   {
+    "name": "Sriram Kumar Maddu",
+    "ct": 0,
+    "st": 0,
+    "ro": 1
+   },
+   {
+    "name": "Sreekanth Reddy Kypa",
+    "ct": 1,
+    "st": 0,
+    "ro": 0
+   }
+  ]
+ },
+ {
+  "id": "farmingtoncc_7077",
+  "url": "https://cricclubs.com/farmingtoncc/viewScorecard.do?matchId=7077&clubId=27071",
+  "league": "Farmington CC",
+  "series": "FCC Colors Trophy 2026 - Contenders",
+  "date": "2026-11-07",
+  "opponent": "Nizamabad Farmers",
+  "batted_first": true,
+  "result": "L",
+  "margin": "by 2 Wickets",
+  "us": {
+   "r": 94,
+   "w": 8,
+   "o": 20.0
+  },
+  "them": {
+   "r": 98,
+   "w": 8,
+   "o": 19.0
+  },
+  "batting": [
+   {
+    "name": "Sreekanth Reddy Kypa",
+    "r": 26,
+    "b": 17,
+    "f4": 4,
+    "f6": 1,
+    "out": true,
+    "dis": "lbw b Nivas Reddy T"
+   },
+   {
+    "name": "Srikanth Jaina",
+    "r": 20,
+    "b": 31,
+    "f4": 3,
+    "f6": 0,
+    "out": true,
+    "dis": "c \u2020 Pranav Reddy B b Nivas Reddy T"
+   },
+   {
+    "name": "Raja Vasamsetty",
+    "r": 1,
+    "b": 6,
+    "f4": 0,
+    "f6": 0,
+    "out": true,
+    "dis": "c Nithin Reddy M b G1 reddy N"
+   },
+   {
+    "name": "Pranav Reddy Ala",
+    "r": 20,
+    "b": 36,
+    "f4": 1,
+    "f6": 0,
+    "out": true,
+    "dis": "run out ( Anvesh Reddy A )"
+   },
+   {
+    "name": "Srikanth Boyina",
+    "r": 0,
+    "b": 5,
+    "f4": 0,
+    "f6": 0,
+    "out": true,
+    "dis": "b Sunil K"
+   },
+   {
+    "name": "Naveen Jagadeesan",
+    "r": 2,
+    "b": 4,
+    "f4": 0,
+    "f6": 0,
+    "out": true,
+    "dis": "c G1 reddy N b Sunil K"
+   },
+   {
+    "name": "Mithun Dama",
+    "r": 1,
+    "b": 2,
+    "f4": 0,
+    "f6": 0,
+    "out": true,
+    "dis": "c&b Nivas Reddy T"
+   },
+   {
+    "name": "Sriram Kumar Maddu",
+    "r": 7,
+    "b": 10,
+    "f4": 1,
+    "f6": 0,
+    "out": true,
+    "dis": "c Nivas Reddy T b Sunil K"
+   },
+   {
+    "name": "Gowtham Reddy Cheedepudi",
+    "r": 3,
+    "b": 8,
+    "f4": 0,
+    "f6": 0,
+    "out": false,
+    "dis": "not out"
+   },
+   {
+    "name": "Sai Thota",
+    "r": 1,
+    "b": 1,
+    "f4": 0,
+    "f6": 0,
+    "out": false,
+    "dis": "not out"
+   }
+  ],
+  "bowling": [
+   {
+    "name": "Gowtham Reddy Cheedepudi",
+    "o": 4.0,
+    "m": 0,
+    "r": 14,
+    "w": 1
+   },
+   {
+    "name": "Mithun Dama",
+    "o": 4.0,
+    "m": 0,
+    "r": 18,
+    "w": 3
+   },
+   {
+    "name": "Sriram Kumar Maddu",
+    "o": 2.0,
+    "m": 0,
+    "r": 16,
+    "w": 1
+   },
+   {
+    "name": "Lochan Akkaraju",
+    "o": 4.0,
+    "m": 0,
+    "r": 10,
+    "w": 2
+   },
+   {
+    "name": "Pavan K Reddy Yannam",
+    "o": 1.0,
+    "m": 0,
+    "r": 9,
+    "w": 0
+   },
+   {
+    "name": "Sreekanth Reddy Kypa",
+    "o": 2.0,
+    "m": 0,
+    "r": 15,
+    "w": 0
+   },
+   {
+    "name": "Naveen Jagadeesan",
+    "o": 1.0,
+    "m": 0,
+    "r": 11,
+    "w": 0
+   },
+   {
+    "name": "Raja Vasamsetty",
+    "o": 1.0,
+    "m": 0,
+    "r": 5,
+    "w": 0
+   }
+  ],
+  "dnb": [
+   "Lochan Akkaraju",
+   "Pavan K Reddy Yannam"
+  ],
+  "fielding": [
+   {
+    "name": "Sriram Kumar Maddu",
+    "ct": 1,
+    "st": 0,
+    "ro": 0
+   },
+   {
+    "name": "Srikanth Jaina",
+    "ct": 2,
+    "st": 0,
+    "ro": 0
+   },
+   {
+    "name": "Mithun Dama",
+    "ct": 0,
+    "st": 0,
+    "ro": 1
+   }
+  ]
+ },
+ {
   "id": "farmingtoncc_7009",
   "url": "https://cricclubs.com/farmingtoncc/viewScorecard.do?matchId=7009&clubId=27071",
   "league": "Farmington CC",
