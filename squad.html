@@ -205,7 +205,8 @@ footer a { color: var(--on-ink); }
 .sq-card { position: relative; display: block; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 18px 18px 16px; text-decoration: none; color: var(--text); overflow: hidden; }
 .sq-card::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 4px; background: var(--ink); }
 .sq-card:hover { border-color: var(--gold); } .sq-card:hover::before { background: var(--orange); }
-.sq-top { display: flex; align-items: center; gap: 12px; }
+.sq-top { display: flex; align-items: center; gap: 12px; height: 70px; }
+.sq-top .avatar, .phead .avatar { flex: none; }
 .sq-top b { display: block; font-size: 16px; line-height: 1.25; }
 .sq-top small { color: var(--text-2); font-size: 12px; }
 .sq-nums { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); }
