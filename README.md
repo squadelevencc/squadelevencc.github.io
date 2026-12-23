@@ -3,7 +3,8 @@
 Live at **https://squadelevencc.github.io**
 
 - `/` home page: latest result, season record, top performers, recent matches, plus club info from `site.json`
-- `/stats/` results, batting, bowling, fielding and a page for every player
+- `/squad/` every player, with a full page for each one (`squad.html`)
+- `/stats/` team results, batting, bowling and fielding tables
 - `/update.html` the page with the **Squad Eleven Update** button (not linked from the site)
 
 ## Updating the stats (after each match, about 1 minute)

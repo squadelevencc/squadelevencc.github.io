@@ -417,6 +417,12 @@ def main():
     page = (ROOT / "home.html").read_text(encoding="utf-8")
     page = page.replace("/*__DATA__*/null", json.dumps(home).replace("</", "<\\/")).replace("__CLUB__", html.escape(club))
     (SITE / "index.html").write_text(page, encoding="utf-8")
+    # Squad page: every player, and each player's own page, in the website's design.
+    squad = {"site": site_cfg, "matches": matches, "generated": data["generated"], "updated": home["updated"]}
+    page = (ROOT / "squad.html").read_text(encoding="utf-8")
+    page = page.replace("/*__DATA__*/null", json.dumps(squad).replace("</", "<\\/")).replace("__CLUB__", html.escape(club))
+    (SITE / "squad").mkdir()
+    (SITE / "squad" / "index.html").write_text(page, encoding="utf-8")
     for extra in ("logo.png", "images"):
         src = ROOT / extra
         if src.is_dir():
@@ -425,7 +431,7 @@ def main():
             shutil.copy(src, SITE / extra)
     (SITE / "stats" / "logo.png").write_bytes((ROOT / "logo.png").read_bytes()) if (ROOT / "logo.png").exists() else None
 
-    print(f"Built the site (home, stats, update page) with {len(matches)} matches.")
+    print(f"Built the site (home, squad, stats, update page) with {len(matches)} matches.")
     for p in problems:
         print("  check:", p)
 

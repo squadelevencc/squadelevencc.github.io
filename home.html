@@ -200,7 +200,7 @@ footer a { color: var(--on-ink); }
     <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mainNav">Menu</button>
     <nav class="main" id="mainNav" aria-label="Main">
       <a href="./" aria-current="page">Home</a>
-      <a href="stats/#players">Squad</a>
+      <a href="squad/">Squad</a>
       <a href="stats/">Results &amp; stats</a>
       <a href="#about" data-needs="about">About</a>
       <a href="#join" data-needs="contact">Join us</a>
@@ -218,7 +218,7 @@ footer a { color: var(--on-ink); }
       <div class="hero-stats" id="heroStats"></div>
       <div class="btns">
         <a class="btn primary" href="stats/">Results &amp; stats</a>
-        <a class="btn ghost" href="stats/#players">Meet the squad</a>
+        <a class="btn ghost" href="squad/">Meet the squad</a>
       </div>
     </div>
     <img class="crest" src="logo.png" alt="">
@@ -241,7 +241,7 @@ footer a { color: var(--on-ink); }
 
   <section class="block">
     <div class="wrap">
-      <div class="sec-head"><h2>Top <span>performers</span> <span id="perfYear" style="color:var(--text-2)"></span></h2><a href="stats/#players">Every player →</a></div>
+      <div class="sec-head"><h2>Top <span>performers</span> <span id="perfYear" style="color:var(--text-2)"></span></h2><a href="squad/">Every player →</a></div>
       <div class="perf" id="perf"></div>
     </div>
   </section>
@@ -294,7 +294,7 @@ const team = t => String(t || "").replace(/\s+(?!CC$|XI$|FC$)[A-Z]{3,5}$/, "");
 const fmtDate = (d, o = { month: "short", day: "numeric", year: "numeric" }) => new Date(d + "T12:00:00").toLocaleDateString(undefined, o);
 const score = s => s ? `${s.r}/${s.w}<small>${s.o} ov</small>` : "–";
 const initials = n => n.split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0].toUpperCase()).join("");
-const playerUrl = n => "stats/#player=" + encodeURIComponent(n);
+const playerUrl = n => "squad/#player=" + encodeURIComponent(n);
 const word = { W: "Won", L: "Lost", NR: "No result", T: "Tied" };
 const safeUrl = u => /^(https?:|mailto:|tel:)/i.test(u || "") ? u : "";
 
