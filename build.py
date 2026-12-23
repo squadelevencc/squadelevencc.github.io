@@ -405,6 +405,12 @@ def main():
     if SITE.exists():
         shutil.rmtree(SITE)
     (SITE / "stats").mkdir(parents=True)
+    # Results & stats page, in the website's design.
+    stats = {"site": json.loads((ROOT / "site.json").read_text(encoding="utf-8")) if (ROOT / "site.json").exists() else {},
+             "matches": matches, "generated": data["generated"], "status": status}
+    page = (ROOT / "results.html").read_text(encoding="utf-8")
+    page = page.replace("/*__DATA__*/null", json.dumps(stats).replace("</", "<\\/")).replace(
+        "__CLUB__", html.escape(stats["site"].get("club_name") or cfg["team_name"]))
     (SITE / "stats" / "index.html").write_text(page, encoding="utf-8")
     upd = (ROOT / "update.html").read_text(encoding="utf-8")
     (SITE / "update.html").write_text(upd.replace("__BOOKMARKLET__", bookmarklet(cfg).replace("&", "&amp;").replace('"', "&quot;")), encoding="utf-8")
@@ -429,9 +435,8 @@ def main():
             shutil.copytree(src, SITE / extra)
         elif src.exists():
             shutil.copy(src, SITE / extra)
-    (SITE / "stats" / "logo.png").write_bytes((ROOT / "logo.png").read_bytes()) if (ROOT / "logo.png").exists() else None
 
-    print(f"Built the site (home, squad, stats, update page) with {len(matches)} matches.")
+    print(f"Built the site (home, squad, results & stats, update page) with {len(matches)} matches.")
     for p in problems:
         print("  check:", p)
 

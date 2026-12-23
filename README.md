@@ -4,7 +4,7 @@ Live at **https://squadelevencc.github.io**
 
 - `/` home page: latest result, season record, top performers, recent matches, plus club info from `site.json`
 - `/squad/` every player, with a full page for each one (`squad.html`)
-- `/stats/` team results, batting, bowling and fielding tables
+- `/stats/` results, season numbers, top scorers and batting, bowling and fielding tables (`results.html`)
 - `/update.html` the page with the **Squad Eleven Update** button (not linked from the site)
 
 ## Updating the stats (after each match, about 1 minute)
@@ -41,4 +41,4 @@ bar again, because the button carries these settings.
 - `bookmarklet.js` collects Squad Eleven scorecards in your browser (CricClubs blocks servers).
 - Uploading `squad-data.json` runs the workflow: `import_bundle.py` saves the scorecards into `data/`,
   `build.py` builds the site into `site/` (`home.html` + `home_data.py` for the home page,
-  `template.html` for stats, `update.html` for the button page), and GitHub Pages publishes it.
+  `squad.html` for the squad, `results.html` for results & stats, `update.html` for the button page), and GitHub Pages publishes it.

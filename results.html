@@ -1,0 +1,518 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Results &amp; stats · __CLUB__</title>
+<meta name="description" content="__CLUB__: results, players and stats from CricClubs.">
+<link rel="icon" href="../logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  color-scheme: light;
+  --bg: #f6f2e8; --surface: #fffdf8; --surface-2: #f0e9da; --line: #e3d9c4;
+  --text: #0b0b0b; --text-2: #52514e; --muted: #7a7973;
+  --accent: #bf4d0c; --orange: #eb6834; --gold: #d4a63a;
+  --ink: #141414; --ink-2: #1f1f1e; --on-ink: #f4f2ec; --on-ink-2: #b9b6ad;
+  --win: #157a3c; --win-bg: #e3f3e8; --loss: #b8312f; --loss-bg: #fbe7e6; --nr: #5e5d58; --nr-bg: #ecebe6;
+  --display: "DM Serif Display", Georgia, "Times New Roman", serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #121211; --surface: #1a1a19; --surface-2: #232321; --line: #34332f;
+    --text: #f0efec; --text-2: #c3c2b7; --muted: #929088; --accent: #f2873f; --gold: #e0b54a;
+    --ink: #0b0b0a; --ink-2: #171716;
+    --win: #6fd394; --win-bg: #183424; --loss: #f08a87; --loss-bg: #3a1d1c; --nr: #b5b3aa; --nr-bg: #2b2b28;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #121211; --surface: #1a1a19; --surface-2: #232321; --line: #34332f;
+  --text: #f0efec; --text-2: #c3c2b7; --muted: #929088; --accent: #f2873f; --gold: #e0b54a;
+  --ink: #0b0b0a; --ink-2: #171716;
+  --win: #6fd394; --win-bg: #183424; --loss: #f08a87; --loss-bg: #3a1d1c; --nr: #b5b3aa; --nr-bg: #2b2b28;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.55 Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+a { color: var(--accent); }
+img { max-width: 100%; display: block; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
+
+/* ---------- header ---------- */
+.top { background: var(--ink); color: var(--on-ink); border-bottom: 3px solid var(--orange); box-shadow: 0 1px 0 var(--gold); position: sticky; top: 0; z-index: 5; }
+.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 64px; }
+.brand { display: flex; align-items: center; gap: 10px; color: var(--on-ink); text-decoration: none; }
+.brand img { width: 40px; height: 40px; }
+.brand b { font: 400 24px/1 var(--display); letter-spacing: .01em; }
+.brand b span { color: var(--orange); }
+nav.main { display: flex; gap: 2px; }
+nav.main a { color: var(--on-ink-2); text-decoration: none; font-weight: 600; font-size: 14px; padding: 8px 11px; border-radius: 8px; }
+nav.main a:hover { color: var(--on-ink); background: rgb(255 255 255 / .07); }
+nav.main a[aria-current="page"] { color: var(--on-ink); box-shadow: inset 0 -2px 0 var(--gold); border-radius: 0; }
+.menu-btn { display: none; background: none; border: 1px solid rgb(255 255 255 / .2); color: var(--on-ink); font: inherit; font-size: 14px; padding: 6px 10px; border-radius: 8px; }
+
+/* ---------- hero ---------- */
+.hero { background:
+    linear-gradient(115deg, transparent 0 58%, var(--orange) 58% 66%, transparent 66% 67.2%, var(--gold) 67.2% 68.2%, transparent 68.2%),
+    var(--ink);
+  color: var(--on-ink); padding: 56px 0 64px; overflow: hidden; position: relative; }
+.hero::before { content: ""; position: absolute; width: 620px; height: 620px; left: -170px; top: -120px;
+  background: var(--crest) center / contain no-repeat; opacity: .06; filter: grayscale(1); pointer-events: none; }
+.hero .wrap { position: relative; z-index: 1; }
+.hero .wrap { display: grid; grid-template-columns: 1fr auto; gap: 40px; align-items: center; }
+.eyebrow { font: 600 13px/1 Inter, system-ui, sans-serif; letter-spacing: .2em; text-transform: uppercase; color: var(--gold); margin: 0 0 12px; }
+.hero h1 { font: 400 clamp(46px, 8vw, 88px)/.95 var(--display); margin: 0; letter-spacing: -.01em; }
+.hero h1 span { color: var(--orange); }
+.tagline { font-size: 18px; color: var(--on-ink-2); max-width: 540px; margin: 16px 0 26px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 30px; }
+.chip-l { font-size: 13px; font-weight: 600; padding: 5px 12px; border-radius: 4px; background: transparent; color: var(--on-ink); border: 1px solid rgb(255 255 255 / .3); }
+.hero-stats { display: flex; flex-wrap: wrap; gap: 34px; }
+.hero-stats div b { display: block; font: 400 48px/1 var(--display); color: var(--on-ink); font-variant-numeric: tabular-nums; }
+.hero-stats div { border-left: 2px solid var(--gold); padding-left: 12px; }
+.hero-stats div small { color: var(--on-ink-2); font-size: 13px; text-transform: uppercase; letter-spacing: .08em; }
+.crest { width: min(300px, 32vw); aspect-ratio: 1; border-radius: 50%; box-shadow: 0 0 0 7px var(--ink), 0 0 0 10px var(--gold), 0 0 0 17px var(--ink), 0 0 0 20px var(--orange), 0 30px 80px rgb(0 0 0 / .6); }
+.btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 30px; }
+.btn { display: inline-block; font-weight: 700; font-size: 15px; padding: 12px 20px; border-radius: 4px; text-decoration: none; letter-spacing: .01em; }
+.btn.primary { background: var(--orange); color: #1b0d05; }
+.btn.ghost { color: var(--on-ink); border: 1px solid rgb(255 255 255 / .25); }
+.btn:hover { filter: brightness(1.08); }
+
+/* ---------- sections ---------- */
+section.block { padding: 46px 0 6px; }
+.sec-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 18px; flex-wrap: wrap; }
+.sec-head h2 { font: 400 36px/1.05 var(--display); margin: 0; padding-bottom: 10px; position: relative; }
+.sec-head h2::after { content: ""; position: absolute; left: 0; bottom: 0; width: 44px; height: 4px; background: var(--orange); }
+.sec-head h2 span { color: inherit; }
+.sec-head a { font-weight: 600; font-size: 14px; text-decoration: none; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 20px; min-width: 0; }
+.grid2 { display: grid; grid-template-columns: 1.35fr 1fr; gap: 16px; }
+.label { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--text-2); font-weight: 600; }
+
+/* match card */
+.mc-top { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; }
+.mc-teams { display: grid; grid-template-columns: 1fr auto; gap: 10px 16px; align-items: center; }
+.mc-teams .t { font-weight: 700; font-size: 18px; }
+.mc-teams .t.us { color: var(--text); }
+.mc-teams .t.them { color: var(--text-2); font-weight: 600; }
+.mc-teams .s { font: 400 30px/1 var(--display); font-variant-numeric: tabular-nums; text-align: right; }
+.mc-teams .s small { font: 500 14px Inter, system-ui, sans-serif; color: var(--muted); margin-left: 6px; }
+.verdict { margin: 16px 0 0; padding-top: 14px; border-top: 1px solid var(--line); display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-weight: 600; }
+.stars { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+.star { background: var(--surface-2); border-radius: 10px; padding: 10px 12px; }
+.star b { display: block; font-size: 15px; }
+.star span { font-size: 13px; color: var(--text-2); }
+.chip { display: inline-block; min-width: 28px; text-align: center; font-size: 12px; font-weight: 700; border-radius: 6px; padding: 3px 7px; }
+.chip.W { color: var(--win); background: var(--win-bg); } .chip.L { color: var(--loss); background: var(--loss-bg); }
+.chip.NR, .chip.T { color: var(--nr); background: var(--nr-bg); }
+
+/* season */
+.season-nums { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 12px 0 18px; }
+.season-nums div { background: var(--surface-2); border-radius: 6px; padding: 10px 12px; border-top: 2px solid var(--line); }
+.season-nums div:nth-child(2) { border-top-color: var(--gold); }
+.season-nums b { display: block; font: 400 32px/1 var(--display); font-variant-numeric: tabular-nums; }
+.season-nums small { font-size: 12px; color: var(--text-2); text-transform: uppercase; letter-spacing: .06em; }
+.form { display: flex; gap: 5px; flex-wrap: wrap; margin-top: 8px; }
+.comps { margin: 16px 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 6px; }
+.comps li { font-size: 12px; background: var(--surface-2); color: var(--text-2); padding: 4px 10px; border-radius: 999px; }
+
+/* performers */
+.perf { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.p-card { position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 18px; text-decoration: none; color: var(--text);
+  display: grid; grid-template-columns: auto 1fr; gap: 14px; align-items: center; overflow: hidden; }
+.p-card::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 4px; background: var(--gold); }
+.p-card .medal { position: absolute; top: 14px; right: 14px; width: 22px; height: 22px; color: var(--gold); }
+.p-card:hover { border-color: var(--gold); }
+.avatar { width: 54px; height: 54px; border-radius: 50%; display: grid; place-items: center; background: var(--ink); color: var(--gold);
+  font: 400 22px/1 var(--display); box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--gold); }
+.p-card .v { font: 400 40px/1 var(--display); color: var(--text); font-variant-numeric: tabular-nums; }
+.p-card .n { font-weight: 700; margin-top: 2px; }
+.p-card .note { font-size: 13px; color: var(--text-2); }
+
+/* results list */
+.res { list-style: none; margin: 0; padding: 0; }
+.res li { display: grid; grid-template-columns: 92px 1fr auto auto; gap: 14px; align-items: center; padding: 12px 4px; border-bottom: 1px solid var(--line); }
+.res li:last-child { border-bottom: 0; }
+.res .d { font-size: 13px; color: var(--text-2); }
+.res .o { font-weight: 600; min-width: 0; }
+.res .o small { display: block; font-weight: 400; font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.res .sc { font-variant-numeric: tabular-nums; font-size: 14px; color: var(--text-2); text-align: right; white-space: nowrap; }
+
+/* placeholders */
+.ph { border: 2px dashed var(--line); border-radius: 6px; padding: 18px; color: var(--text-2); background: repeating-linear-gradient(135deg, transparent 0 12px, rgb(127 127 127 / .04) 12px 24px); }
+.ph .ph-tag { display: inline-block; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--accent);
+  border: 1px solid currentColor; border-radius: 999px; padding: 1px 8px; margin-bottom: 8px; }
+.about { display: grid; grid-template-columns: 1.3fr 1fr; gap: 16px; }
+.about p { margin: 0 0 10px; }
+.sponsors { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.sponsor { height: 90px; display: grid; place-items: center; font-weight: 700; color: var(--muted); }
+
+/* join band + footer */
+.join { margin-top: 50px; color: var(--on-ink); background: linear-gradient(115deg, transparent 0 72%, var(--orange) 72% 80%, transparent 80% 81%, var(--gold) 81% 81.8%, transparent 81.8%), var(--ink); }
+.join .wrap { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 34px 16px; flex-wrap: wrap; }
+.join h2 { font: 400 42px/1.05 var(--display); margin: 0 0 6px; }
+.join p { margin: 0; font-weight: 500; }
+.join .btn { background: var(--orange); color: #1b0d05; }
+footer { border-top: 1px solid var(--gold); background: var(--ink); color: var(--on-ink-2); font-size: 14px; }
+footer .wrap { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; padding: 28px 16px; }
+footer a { color: var(--on-ink); }
+.about-text p { margin: 0 0 12px; }
+.about-photo { width: 100%; height: 100%; object-fit: cover; border-radius: 6px; min-height: 220px; }
+.lead { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
+.lead div { background: var(--surface-2); border-radius: 6px; padding: 10px 14px; }
+.lead small { display: block; font-size: 12px; color: var(--text-2); text-transform: uppercase; letter-spacing: .06em; }
+.sponsor { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 14px; text-decoration: none; color: var(--text-2); text-align: center; }
+.sponsor img { max-height: 62px; width: auto; margin: 0 auto; object-fit: contain; }
+.socials a { margin-right: 12px; }
+.preview-note { background: #fff4d6; color: #5a4300; font-size: 14px; padding: 8px 16px; text-align: center; }
+
+@media (max-width: 900px) {
+  .hero { background: var(--ink); }
+  .hero::before { left: auto; right: -200px; }
+  .hero .wrap { grid-template-columns: 1fr; }
+  .crest { display: none; }
+  .grid2, .about { grid-template-columns: 1fr; }
+  .perf { grid-template-columns: 1fr 1fr; }
+  .sponsors { grid-template-columns: 1fr 1fr; }
+  nav.main { display: none; position: absolute; top: 64px; left: 0; right: 0; background: var(--ink); flex-direction: column; padding: 8px 16px 14px; }
+  nav.main.open { display: flex; }
+  .menu-btn { display: block; }
+}
+@media (max-width: 560px) {
+  .perf { grid-template-columns: 1fr; }
+  .season-nums { grid-template-columns: repeat(2, 1fr); }
+  .res li { grid-template-columns: 1fr auto; }
+  .res .d { grid-column: 1 / -1; }
+  .res .sc { display: none; }
+  .hero-stats { gap: 22px; }
+  .hero-stats div b { font-size: 36px; }
+  .stars { grid-template-columns: 1fr; }
+}
+
+/* ---------- squad page ---------- */
+.page-head { background: linear-gradient(115deg, transparent 0 70%, var(--orange) 70% 77%, transparent 77% 78%, var(--gold) 78% 78.8%, transparent 78.8%), var(--ink);
+  color: var(--on-ink); padding: 40px 0 36px; }
+.page-head h1 { font: 400 clamp(40px, 6vw, 64px)/1 var(--display); margin: 0; }
+.page-head p { color: var(--on-ink-2); margin: 10px 0 0; }
+.tools { display: flex; flex-wrap: wrap; gap: 10px; margin: 26px 0 18px; }
+.tools input, .tools select { font: inherit; font-size: 15px; padding: 10px 12px; border-radius: 6px; border: 1px solid var(--line); background: var(--surface); color: var(--text); }
+.tools input { flex: 1 1 240px; min-width: 0; }
+.count { color: var(--text-2); font-size: 14px; margin: 0 0 12px; }
+.sq-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(255px, 1fr)); gap: 14px; }
+.sq-card { position: relative; display: block; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 18px 18px 16px; text-decoration: none; color: var(--text); overflow: hidden; }
+.sq-card::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 4px; background: var(--ink); }
+.sq-card:hover { border-color: var(--gold); } .sq-card:hover::before { background: var(--orange); }
+.sq-top { display: flex; align-items: center; gap: 12px; height: 70px; }
+.sq-top .avatar, .phead .avatar { flex: none; }
+.sq-top b { display: block; font-size: 16px; line-height: 1.25; }
+.sq-top small { color: var(--text-2); font-size: 12px; }
+.sq-nums { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); }
+.sq-nums div { text-align: center; }
+.sq-nums b { display: block; font: 400 22px/1.1 var(--display); font-variant-numeric: tabular-nums; }
+.sq-nums small { font-size: 11px; color: var(--text-2); text-transform: uppercase; letter-spacing: .05em; }
+.avatar.lg { width: 76px; height: 76px; font-size: 30px; }
+.back { display: inline-block; margin: 22px 0 14px; color: var(--text-2); text-decoration: none; font-weight: 600; font-size: 14px; }
+.back:hover { color: var(--accent); }
+.phead { display: flex; align-items: center; gap: 18px; margin-bottom: 22px; }
+.phead h2 { font: 400 clamp(32px, 5vw, 48px)/1.05 var(--display); margin: 0; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.tag { font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 4px; background: var(--surface-2); color: var(--text-2); }
+.kpis { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; margin: 8px 0 22px; }
+.kpi { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 12px 14px; }
+.kpi small { display: block; font-size: 11px; color: var(--text-2); text-transform: uppercase; letter-spacing: .06em; font-weight: 600; }
+.kpi b { display: block; font: 400 30px/1.15 var(--display); font-variant-numeric: tabular-nums; }
+.kpi .note { font-size: 12px; color: var(--muted); }
+.sec-label { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--text-2); font-weight: 700; }
+.profile .card { margin-bottom: 16px; }
+.profile .card h3 { font: 400 24px/1.1 var(--display); margin: 0 0 12px; }
+.sub { color: var(--text-2); font-size: 13px; margin: -6px 0 10px; }
+.scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
+th, td { padding: 8px; text-align: right; border-bottom: 1px solid var(--line); white-space: nowrap; }
+th { color: var(--text-2); font-weight: 600; font-size: 12px; }
+th.l, td.l { text-align: left; }
+td.muted { color: var(--muted); }
+.best { list-style: none; margin: 0 0 6px; padding: 0; }
+.best li { display: flex; justify-content: space-between; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+.best li span:last-child { color: var(--text-2); text-align: right; }
+svg.cols, svg.bars { width: 100%; display: block; }
+.cols text, .bars text { fill: var(--text-2); font-size: 11px; }
+.bars .v { fill: var(--text); font-weight: 600; font-size: 12px; }
+.cols rect.bar, .bars rect.bar { fill: var(--orange); }
+.cols rect.hit, .bars rect.hit { fill: transparent; }
+.cols g:hover rect.bar { fill: var(--accent); }
+.cols .avg { stroke: var(--gold); stroke-width: 2; stroke-dasharray: 5 4; }
+.cols .base { stroke: var(--line); }
+.empty-note { color: var(--muted); font-size: 14px; padding: 8px 0; }
+#tip { position: fixed; pointer-events: none; background: var(--ink); color: var(--on-ink); padding: 7px 10px; border-radius: 6px; font-size: 12px; opacity: 0; z-index: 20; max-width: 240px; border-top: 2px solid var(--gold); }
+@media (max-width: 900px) { .kpis { grid-template-columns: repeat(3, 1fr); } .page-head { background: var(--ink); } }
+@media (max-width: 560px) { .kpis { grid-template-columns: repeat(2, 1fr); } .phead { gap: 12px; } .avatar.lg { width: 60px; height: 60px; font-size: 24px; } }
+
+/* ---------- results & stats page ---------- */
+.filters { display: flex; flex-wrap: wrap; gap: 10px; margin: 24px 0 18px; }
+.filters select { font: inherit; font-size: 15px; padding: 10px 12px; border-radius: 6px; border: 1px solid var(--line); background: var(--surface); color: var(--text); flex: 1 1 180px; min-width: 0; }
+.warn { background: #fff4d6; color: #5a4300; border-left: 4px solid var(--gold); border-radius: 6px; padding: 10px 14px; font-size: 14px; margin-bottom: 16px; }
+:root[data-theme="dark"] .warn { background: #3a3014; color: #f3dd9c; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .warn { background: #3a3014; color: #f3dd9c; } }
+.kpis.k5 { grid-template-columns: repeat(4, 1fr) 2fr; }
+.kpis .form { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+.kpi.won { border-top: 3px solid var(--gold); }
+.tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+.tabs button { font: inherit; font-size: 14px; font-weight: 600; border: 1px solid var(--line); background: transparent; color: var(--text-2); padding: 7px 14px; border-radius: 4px; cursor: pointer; }
+.tabs button[aria-selected="true"] { background: var(--ink); color: var(--on-ink); border-color: var(--ink); box-shadow: inset 0 -3px 0 var(--orange); }
+th.sortable { cursor: pointer; user-select: none; }
+th.sortable:hover { color: var(--text); }
+th.sorted { color: var(--accent); }
+th.sorted::after { content: " ▾"; }
+td a.pl { color: var(--text); font-weight: 600; text-decoration: none; border-bottom: 1px dotted var(--muted); }
+td a.pl:hover { color: var(--accent); border-bottom-color: var(--accent); }
+tbody tr:hover { background: var(--surface-2); }
+.res-tbl td.opp { font-weight: 600; white-space: normal; min-width: 130px; }
+.res-tbl td.comp { white-space: normal; min-width: 150px; max-width: 240px; font-size: 13px; }
+.res-tbl td.mg { color: var(--text-2); }
+.stats-card { margin-bottom: 16px; }
+@media (max-width: 900px) { .kpis.k5 { grid-template-columns: repeat(4, 1fr); } .kpis.k5 .kpi:last-child { grid-column: 1 / -1; } }
+@media (max-width: 560px) { .kpis.k5 { grid-template-columns: repeat(2, 1fr); } }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../"><img src="../logo.png" alt=""><b id="brandName"></b></a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mainNav">Menu</button>
+    <nav class="main" id="mainNav" aria-label="Main">
+      <a href="../">Home</a>
+      <a href="../squad/">Squad</a>
+      <a href="./" aria-current="page">Results &amp; stats</a>
+      <a href="../#about" data-needs="about">About</a>
+      <a href="../#join" data-needs="contact">Join us</a>
+    </nav>
+  </div>
+</header>
+
+<section class="page-head">
+  <div class="wrap">
+    <p class="eyebrow" style="margin:0 0 10px">Every match since <span id="since"></span></p>
+    <h1>Results &amp; <span style="color:var(--orange)">stats</span></h1>
+    <p id="updated"></p>
+  </div>
+</section>
+
+<main class="wrap">
+  <div class="filters">
+    <select id="fLeague" aria-label="League"></select>
+    <select id="fSeason" aria-label="Season"></select>
+    <select id="fSeries" aria-label="Competition"></select>
+  </div>
+  <div id="banner"></div>
+
+  <section class="kpis k5" id="kpis"></section>
+
+  <div class="grid2 stats-card">
+    <div class="card"><h3 style="font:400 24px/1.1 var(--display);margin:0 0 12px">Top run scorers</h3><svg class="bars" id="chRuns"></svg></div>
+    <div class="card"><h3 style="font:400 24px/1.1 var(--display);margin:0 0 12px">Top wicket takers</h3><svg class="bars" id="chWkts"></svg></div>
+  </div>
+
+  <div class="card stats-card">
+    <div class="tabs" role="tablist" id="tabs">
+      <button role="tab" data-t="bat" aria-selected="true">Batting</button>
+      <button role="tab" data-t="bowl" aria-selected="false">Bowling</button>
+      <button role="tab" data-t="field" aria-selected="false">Fielding</button>
+    </div>
+    <div class="scroll"><table id="stats"></table></div>
+  </div>
+
+  <div class="card stats-card">
+    <h3 style="font:400 24px/1.1 var(--display);margin:0 0 12px">Results</h3>
+    <div class="scroll"><table class="res-tbl" id="results"></table></div>
+  </div>
+</main>
+
+<footer style="margin-top:40px">
+  <div class="wrap">
+    <div><b style="color:var(--on-ink)" id="footName"></b><br><span id="footLeagues"></span></div>
+    <div>Stats from <a href="https://cricclubs.com" target="_blank" rel="noopener">CricClubs</a></div>
+  </div>
+</footer>
+<div id="tip"></div>
+
+<script>
+const DATA = /*__DATA__*/null;
+const SITE = DATA.site || {};
+const all = DATA.matches;
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const balls = o => Math.trunc(o) * 6 + Math.round((o - Math.trunc(o)) * 10);
+const overs = b => `${Math.floor(b / 6)}${b % 6 ? "." + (b % 6) : ""}`;
+const fmt = (x, d = 1) => (x == null || !isFinite(x)) ? "–" : x.toFixed(d);
+const fmtDate = d => d ? new Date(d + "T12:00:00").toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" }) : "";
+const score = s => s ? `${s.r}/${s.w} <span class="muted" style="color:var(--muted)">(${s.o})</span>` : "–";
+const shortTeam = t => String(t || "").replace(/\s+(?!CC$|XI$|FC$)[A-Z]{3,5}$/, "");
+const uniq = a => [...new Set(a.filter(Boolean))];
+const playerUrl = n => "../squad/#player=" + encodeURIComponent(n);
+const safeUrl = u => /^https?:/i.test(u || "") ? u : "";
+
+// ---------- header, menu, footer ----------
+const club = SITE.club_name || "The Squad Eleven Cricket Club";
+const short = SITE.short_name || "The Squad Eleven";
+const sp = short.lastIndexOf(" ");
+$("#brandName").innerHTML = sp > 0 ? `${esc(short.slice(0, sp))} <span>${esc(short.slice(sp + 1))}</span>` : esc(short);
+$("#footName").textContent = club;
+$("#footLeagues").textContent = uniq(all.map(m => m.league)).sort().join(" · ");
+$("#menuBtn").onclick = () => { const n = $("#mainNav"); n.classList.toggle("open"); $("#menuBtn").setAttribute("aria-expanded", n.classList.contains("open")); };
+const hasAbout = (SITE.about || []).some(Boolean) || SITE.captain || SITE.vice_captain || SITE.team_photo;
+const ct = SITE.contact || {};
+const hasContact = ct.join_link || ct.email || ct.whatsapp;
+document.querySelectorAll("[data-needs]").forEach(a => {
+  if ((a.dataset.needs === "about" && !hasAbout) || (a.dataset.needs === "contact" && !hasContact)) a.remove();
+});
+const seasons = uniq(all.map(m => m.date.slice(0, 4))).sort().reverse();
+$("#since").textContent = seasons.at(-1) || "";
+const upd = DATA.status?.time || DATA.generated;
+$("#updated").textContent = `${all.length} matches · updated ${new Date(upd).toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" })} from CricClubs`;
+const failed = (DATA.status?.sources || []).filter(s => s.error);
+if (failed.length) $("#banner").innerHTML = `<div class="warn">The last update had a problem with ${failed.map(s => esc(s.league)).join(", ")}. Showing the most recent saved matches for it.</div>`;
+
+// ---------- filters ----------
+function opts(sel, list, allLabel, keep) {
+  const prev = keep ? sel.value : "";
+  sel.innerHTML = `<option value="">${allLabel}</option>` + list.map(v => `<option>${esc(v)}</option>`).join("");
+  if (list.includes(prev)) sel.value = prev;
+}
+opts($("#fLeague"), uniq(all.map(m => m.league)).sort(), "All leagues");
+opts($("#fSeason"), seasons, "All seasons");
+if (seasons.length) $("#fSeason").value = seasons[0];
+function refreshSeries() {
+  const l = $("#fLeague").value, s = $("#fSeason").value;
+  opts($("#fSeries"), uniq(all.filter(m => (!l || m.league === l) && (!s || m.date.startsWith(s))).map(m => m.series)).sort(), "All competitions", true);
+}
+refreshSeries();
+for (const id of ["#fLeague", "#fSeason"]) $(id).onchange = () => { refreshSeries(); render(); };
+$("#fSeries").onchange = render;
+const filtered = () => {
+  const l = $("#fLeague").value, s = $("#fSeason").value, r = $("#fSeries").value;
+  return all.filter(m => (!l || m.league === l) && (!s || m.date.startsWith(s)) && (!r || m.series === r));
+};
+
+// ---------- player totals ----------
+function players(ms) {
+  const P = {};
+  const get = n => P[n] ??= { name: n, m: new Set(), inn: 0, no: 0, runs: 0, bf: 0, hs: 0, hsNo: false, f4: 0, f6: 0, fifty: 0,
+    bb: 0, mdn: 0, rc: 0, wk: 0, best: [0, 0], ct: 0, st: 0, ro: 0 };
+  for (const m of ms) {
+    for (const b of m.batting) { const p = get(b.name); p.m.add(m.id); p.inn++; p.runs += b.r; p.bf += b.b; p.f4 += b.f4; p.f6 += b.f6;
+      if (!b.out) p.no++; if (b.r > p.hs || (b.r === p.hs && !b.out)) { p.hs = b.r; p.hsNo = !b.out; } if (b.r >= 50) p.fifty++; }
+    for (const b of m.bowling) { const p = get(b.name); p.m.add(m.id); p.bb += balls(b.o); p.mdn += b.m; p.rc += b.r; p.wk += b.w;
+      if (b.w > p.best[0] || (b.w === p.best[0] && b.r < p.best[1])) p.best = [b.w, b.r]; }
+    for (const n of m.dnb || []) get(n).m.add(m.id);
+    for (const f of m.fielding) { const p = get(f.name); p.m.add(m.id); p.ct += f.ct; p.st += f.st; p.ro += f.ro; }
+  }
+  return Object.values(P).map(p => ({ ...p, mat: p.m.size,
+    avg: p.inn - p.no ? p.runs / (p.inn - p.no) : null, sr: p.bf ? p.runs / p.bf * 100 : null,
+    econ: p.bb ? p.rc / p.bb * 6 : null, bavg: p.wk ? p.rc / p.wk : null, dis: p.ct + p.st + p.ro }));
+}
+
+// ---------- season numbers ----------
+function kpis(ms) {
+  const c = k => ms.filter(m => m.result === k).length;
+  const W = c("W"), L = c("L"), decided = W + L;
+  const form = [...ms].slice(0, 10).reverse().map(m => `<span class="chip ${m.result}" title="${esc(shortTeam(m.opponent))}">${m.result}</span>`).join("");
+  $("#kpis").innerHTML = [["Played", ms.length, ""], ["Won", W, "won"], ["Lost", L, ""], ["Win rate", decided ? Math.round(W / decided * 100) + "%" : "–", ""]]
+    .map(([k, v, cl]) => `<div class="kpi ${cl}"><small>${k}</small><b>${v}</b></div>`).join("") +
+    `<div class="kpi"><small>Last ${Math.min(10, ms.length)} · oldest → newest</small><div class="form">${form || "–"}</div></div>`;
+}
+
+// ---------- charts ----------
+const tip = $("#tip");
+const showTip = (e, h) => { tip.innerHTML = h; tip.style.opacity = 1; tip.style.left = Math.min(e.clientX + 12, innerWidth - 250) + "px"; tip.style.top = (e.clientY + 12) + "px"; };
+const hideTip = () => { tip.style.opacity = 0; };
+function bars(svg, rows, val, tipFn) {
+  const W = svg.clientWidth || 480, rowH = 32, labelW = Math.min(190, W * 0.44), valW = 44, maxChars = Math.floor((labelW - 8) / 7.2);
+  const H = Math.max(rows.length, 1) * rowH;
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.setAttribute("height", H);
+  if (!rows.length) { svg.innerHTML = `<text x="0" y="20">No data for this filter</text>`; return; }
+  const max = Math.max(...rows.map(val)) || 1, span = W - labelW - valW;
+  svg.innerHTML = rows.map((r, i) => {
+    const w = Math.max(2, val(r) / max * span), y = i * rowH;
+    const name = r.name;
+    return `<a href="${playerUrl(r.name)}"><g data-i="${i}"><rect class="hit" x="0" y="${y}" width="${W}" height="${rowH}"/>
+      <text x="0" y="${y + 20}" style="font-size:13px">${esc(name)}</text>
+      <rect class="bar" x="${labelW}" y="${y + 8}" width="${w}" height="16" rx="2"/>
+      <text class="v" x="${labelW + w + 6}" y="${y + 20}">${val(r)}</text></g></a>`;
+  }).join("");
+  svg.querySelectorAll("g").forEach(g => {
+    const t = g.querySelector("text"), full = rows[g.dataset.i].name;
+    let n = full;
+    while (n.length > 3 && t.getComputedTextLength() > labelW - 10) { n = n.slice(0, -1).trimEnd(); t.textContent = n + "…"; }
+  });
+  svg.querySelectorAll("g").forEach(g => { const r = rows[g.dataset.i]; g.onmousemove = e => showTip(e, tipFn(r)); g.onmouseleave = hideTip; });
+}
+
+// ---------- batting / bowling / fielding tables ----------
+const COLS = {
+  bat: [["Player", p => p.name, "name"], ["M", p => p.mat], ["Inn", p => p.inn], ["NO", p => p.no], ["Runs", p => p.runs],
+    ["HS", p => p.hs, null, p => p.hs + (p.hsNo ? "*" : "")], ["Avg", p => p.avg, null, p => fmt(p.avg)], ["SR", p => p.sr, null, p => fmt(p.sr)],
+    ["4s", p => p.f4], ["6s", p => p.f6], ["50s", p => p.fifty]],
+  bowl: [["Player", p => p.name, "name"], ["M", p => p.mat], ["Overs", p => p.bb, null, p => overs(p.bb)], ["Mdn", p => p.mdn], ["Runs", p => p.rc],
+    ["Wkts", p => p.wk], ["Best", p => p.best[0] * 1000 - p.best[1], null, p => `${p.best[0]}/${p.best[1]}`],
+    ["Econ", p => p.econ == null ? null : -p.econ, null, p => fmt(p.econ, 2)], ["Avg", p => p.bavg == null ? null : -p.bavg, null, p => fmt(p.bavg)]],
+  field: [["Player", p => p.name, "name"], ["M", p => p.mat], ["Catches", p => p.ct], ["Stumpings", p => p.st], ["Run outs", p => p.ro], ["Total", p => p.dis]],
+};
+const DEFAULT_SORT = { bat: 4, bowl: 5, field: 5 };
+let tab = "bat", sortCol = DEFAULT_SORT.bat, current = [];
+function statsTable() {
+  const cols = COLS[tab];
+  const keep = { bat: p => p.inn, bowl: p => p.bb, field: p => p.dis }[tab];
+  // Economy and bowling average only rank bowlers with 10+ overs; the rest go below them.
+  const rateCol = tab === "bowl" && ["Econ", "Avg"].includes(cols[sortCol][0]);
+  const qualified = p => !rateCol || p.bb >= 60;
+  const rows = current.filter(keep).sort((a, b) => {
+    if (qualified(a) !== qualified(b)) return qualified(a) ? -1 : 1;
+    const [, f, kind] = cols[sortCol]; const x = f(a), y = f(b);
+    if (kind === "name") return x.localeCompare(y);
+    return (y ?? -Infinity) - (x ?? -Infinity) || a.name.localeCompare(b.name);
+  });
+  $("#stats").innerHTML = `<thead><tr>${cols.map((c, i) => `<th data-i="${i}" class="sortable ${i ? "" : "l"} ${i === sortCol ? "sorted" : ""}">${c[0]}</th>`).join("")}</tr></thead>
+    <tbody>${rows.map(p => `<tr>${cols.map((c, i) => i === 0
+      ? `<td class="l"><a class="pl" href="${playerUrl(p.name)}">${esc(p.name)}</a></td>`
+      : `<td>${esc((c[3] || c[1])(p) ?? "–")}</td>`).join("")}</tr>`).join("") ||
+      `<tr><td colspan="${cols.length}" class="l muted">No data for this filter</td></tr>`}</tbody>` +
+    (rateCol ? `<caption style="caption-side:bottom;text-align:left;font-size:12px;color:var(--muted);padding-top:8px">Ranked: bowlers with 10+ overs. Bowlers with fewer overs are listed after them.</caption>` : "");
+  $("#stats").querySelectorAll("th").forEach(th => th.onclick = () => { sortCol = +th.dataset.i; statsTable(); });
+}
+$("#tabs").querySelectorAll("button").forEach(b => b.onclick = () => {
+  $("#tabs").querySelectorAll("button").forEach(x => x.setAttribute("aria-selected", x === b));
+  tab = b.dataset.t; sortCol = DEFAULT_SORT[tab]; statsTable();
+});
+
+// ---------- results ----------
+const word = { W: "Won", L: "Lost", NR: "No result", T: "Tied" };
+function results(ms) {
+  $("#results").innerHTML = `<thead><tr><th class="l">Date</th><th class="l">Opponent</th><th class="l">Competition</th><th>${esc(short)}</th><th>Opponent</th><th class="l">Result</th><th></th></tr></thead>
+  <tbody>${ms.map(m => `<tr><td class="l">${fmtDate(m.date)}</td><td class="l opp">${esc(shortTeam(m.opponent))}</td>
+    <td class="l muted comp">${esc(m.series || m.league)}</td><td>${score(m.us)}</td><td>${score(m.them)}</td>
+    <td class="l"><span class="chip ${m.result}">${m.result}</span> <span class="mg">${esc(m.margin && m.margin !== "No result" ? m.margin : word[m.result] || "")}</span></td>
+    <td>${safeUrl(m.url) ? `<a href="${esc(m.url)}" target="_blank" rel="noopener">Scorecard ↗</a>` : ""}</td></tr>`).join("") ||
+    `<tr><td colspan="7" class="l muted">No matches for this filter</td></tr>`}</tbody>`;
+}
+
+// ---------- draw everything ----------
+function render() {
+  const ms = filtered();
+  current = players(ms);
+  kpis(ms);
+  bars($("#chRuns"), [...current].filter(p => p.runs).sort((a, b) => b.runs - a.runs).slice(0, 8), p => p.runs,
+    p => `<b>${esc(p.name)}</b><br>${p.runs} runs · ${p.inn} inns · avg ${fmt(p.avg)} · SR ${fmt(p.sr, 0)}`);
+  bars($("#chWkts"), [...current].filter(p => p.wk).sort((a, b) => b.wk - a.wk || (a.econ ?? 99) - (b.econ ?? 99)).slice(0, 8), p => p.wk,
+    p => `<b>${esc(p.name)}</b><br>${p.wk} wkts · ${overs(p.bb)} ov · econ ${fmt(p.econ, 2)}`);
+  statsTable();
+  results(ms);
+}
+render();
+addEventListener("resize", () => { clearTimeout(window._rt); window._rt = setTimeout(render, 150); });
+</script>
+</body>
+</html>
