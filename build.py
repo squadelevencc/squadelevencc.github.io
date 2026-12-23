@@ -5,6 +5,8 @@ batting, bowling and fielding for Squad Eleven, writes data/matches.json,
 and builds site/index.html from template.html.
 """
 import collections
+import html
+import shutil
 import json
 import pathlib
 import re
@@ -12,6 +14,8 @@ from datetime import datetime, timezone
 from urllib.parse import quote
 
 from bs4 import BeautifulSoup
+
+from home_data import home_data
 
 ROOT = pathlib.Path(__file__).resolve().parent
 RAW = ROOT / "data" / "raw"
@@ -398,12 +402,30 @@ def main():
             "repo": cfg.get("github_repo", "")}
     page = (ROOT / "template.html").read_text(encoding="utf-8")
     page = page.replace("/*__DATA__*/null", json.dumps(data).replace("</", "<\\/"))
-    SITE.mkdir(exist_ok=True)
-    (SITE / "index.html").write_text(page, encoding="utf-8")
+    if SITE.exists():
+        shutil.rmtree(SITE)
+    (SITE / "stats").mkdir(parents=True)
+    (SITE / "stats" / "index.html").write_text(page, encoding="utf-8")
     upd = (ROOT / "update.html").read_text(encoding="utf-8")
     (SITE / "update.html").write_text(upd.replace("__BOOKMARKLET__", bookmarklet(cfg).replace("&", "&amp;").replace('"', "&quot;")), encoding="utf-8")
 
-    print(f"Built site/index.html with {len(matches)} matches.")
+    # Home page: club details from site.json plus this season's numbers.
+    site_cfg = json.loads((ROOT / "site.json").read_text(encoding="utf-8")) if (ROOT / "site.json").exists() else {}
+    home = home_data(matches)
+    home.update({"site": site_cfg, "generated": data["generated"], "updated": status.get("time") or data["generated"]})
+    club = site_cfg.get("club_name") or cfg["team_name"]
+    page = (ROOT / "home.html").read_text(encoding="utf-8")
+    page = page.replace("/*__DATA__*/null", json.dumps(home).replace("</", "<\\/")).replace("__CLUB__", html.escape(club))
+    (SITE / "index.html").write_text(page, encoding="utf-8")
+    for extra in ("logo.png", "images"):
+        src = ROOT / extra
+        if src.is_dir():
+            shutil.copytree(src, SITE / extra)
+        elif src.exists():
+            shutil.copy(src, SITE / extra)
+    (SITE / "stats" / "logo.png").write_bytes((ROOT / "logo.png").read_bytes()) if (ROOT / "logo.png").exists() else None
+
+    print(f"Built the site (home, stats, update page) with {len(matches)} matches.")
     for p in problems:
         print("  check:", p)
 

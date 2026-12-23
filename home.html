@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>__CLUB__</title>
+<meta name="description" content="__CLUB__: results, players and stats from CricClubs.">
+<link rel="icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  color-scheme: light;
+  --bg: #f6f2e8; --surface: #fffdf8; --surface-2: #f0e9da; --line: #e3d9c4;
+  --text: #0b0b0b; --text-2: #52514e; --muted: #7a7973;
+  --accent: #bf4d0c; --orange: #eb6834; --gold: #d4a63a;
+  --ink: #141414; --ink-2: #1f1f1e; --on-ink: #f4f2ec; --on-ink-2: #b9b6ad;
+  --win: #157a3c; --win-bg: #e3f3e8; --loss: #b8312f; --loss-bg: #fbe7e6; --nr: #5e5d58; --nr-bg: #ecebe6;
+  --display: "DM Serif Display", Georgia, "Times New Roman", serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #121211; --surface: #1a1a19; --surface-2: #232321; --line: #34332f;
+    --text: #f0efec; --text-2: #c3c2b7; --muted: #929088; --accent: #f2873f; --gold: #e0b54a;
+    --ink: #0b0b0a; --ink-2: #171716;
+    --win: #6fd394; --win-bg: #183424; --loss: #f08a87; --loss-bg: #3a1d1c; --nr: #b5b3aa; --nr-bg: #2b2b28;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #121211; --surface: #1a1a19; --surface-2: #232321; --line: #34332f;
+  --text: #f0efec; --text-2: #c3c2b7; --muted: #929088; --accent: #f2873f; --gold: #e0b54a;
+  --ink: #0b0b0a; --ink-2: #171716;
+  --win: #6fd394; --win-bg: #183424; --loss: #f08a87; --loss-bg: #3a1d1c; --nr: #b5b3aa; --nr-bg: #2b2b28;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.55 Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+a { color: var(--accent); }
+img { max-width: 100%; display: block; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
+
+/* ---------- header ---------- */
+.top { background: var(--ink); color: var(--on-ink); border-bottom: 3px solid var(--orange); box-shadow: 0 1px 0 var(--gold); position: sticky; top: 0; z-index: 5; }
+.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 64px; }
+.brand { display: flex; align-items: center; gap: 10px; color: var(--on-ink); text-decoration: none; }
+.brand img { width: 40px; height: 40px; }
+.brand b { font: 400 24px/1 var(--display); letter-spacing: .01em; }
+.brand b span { color: var(--orange); }
+nav.main { display: flex; gap: 2px; }
+nav.main a { color: var(--on-ink-2); text-decoration: none; font-weight: 600; font-size: 14px; padding: 8px 11px; border-radius: 8px; }
+nav.main a:hover { color: var(--on-ink); background: rgb(255 255 255 / .07); }
+nav.main a[aria-current="page"] { color: var(--on-ink); box-shadow: inset 0 -2px 0 var(--gold); border-radius: 0; }
+.menu-btn { display: none; background: none; border: 1px solid rgb(255 255 255 / .2); color: var(--on-ink); font: inherit; font-size: 14px; padding: 6px 10px; border-radius: 8px; }
+
+/* ---------- hero ---------- */
+.hero { background:
+    linear-gradient(115deg, transparent 0 58%, var(--orange) 58% 66%, transparent 66% 67.2%, var(--gold) 67.2% 68.2%, transparent 68.2%),
+    var(--ink);
+  color: var(--on-ink); padding: 56px 0 64px; overflow: hidden; position: relative; }
+.hero::before { content: ""; position: absolute; width: 620px; height: 620px; left: -170px; top: -120px;
+  background: var(--crest) center / contain no-repeat; opacity: .06; filter: grayscale(1); pointer-events: none; }
+.hero .wrap { position: relative; z-index: 1; }
+.hero .wrap { display: grid; grid-template-columns: 1fr auto; gap: 40px; align-items: center; }
+.eyebrow { font: 600 13px/1 Inter, system-ui, sans-serif; letter-spacing: .2em; text-transform: uppercase; color: var(--gold); margin: 0 0 12px; }
+.hero h1 { font: 400 clamp(46px, 8vw, 88px)/.95 var(--display); margin: 0; letter-spacing: -.01em; }
+.hero h1 span { color: var(--orange); }
+.tagline { font-size: 18px; color: var(--on-ink-2); max-width: 540px; margin: 16px 0 26px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 30px; }
+.chip-l { font-size: 13px; font-weight: 600; padding: 5px 12px; border-radius: 4px; background: transparent; color: var(--on-ink); border: 1px solid rgb(255 255 255 / .3); }
+.hero-stats { display: flex; flex-wrap: wrap; gap: 34px; }
+.hero-stats div b { display: block; font: 400 48px/1 var(--display); color: var(--on-ink); font-variant-numeric: tabular-nums; }
+.hero-stats div { border-left: 2px solid var(--gold); padding-left: 12px; }
+.hero-stats div small { color: var(--on-ink-2); font-size: 13px; text-transform: uppercase; letter-spacing: .08em; }
+.crest { width: min(300px, 32vw); aspect-ratio: 1; border-radius: 50%; box-shadow: 0 0 0 7px var(--ink), 0 0 0 10px var(--gold), 0 0 0 17px var(--ink), 0 0 0 20px var(--orange), 0 30px 80px rgb(0 0 0 / .6); }
+.btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 30px; }
+.btn { display: inline-block; font-weight: 700; font-size: 15px; padding: 12px 20px; border-radius: 4px; text-decoration: none; letter-spacing: .01em; }
+.btn.primary { background: var(--orange); color: #1b0d05; }
+.btn.ghost { color: var(--on-ink); border: 1px solid rgb(255 255 255 / .25); }
+.btn:hover { filter: brightness(1.08); }
+
+/* ---------- sections ---------- */
+section.block { padding: 46px 0 6px; }
+.sec-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 18px; flex-wrap: wrap; }
+.sec-head h2 { font: 400 36px/1.05 var(--display); margin: 0; padding-bottom: 10px; position: relative; }
+.sec-head h2::after { content: ""; position: absolute; left: 0; bottom: 0; width: 44px; height: 4px; background: var(--orange); }
+.sec-head h2 span { color: inherit; }
+.sec-head a { font-weight: 600; font-size: 14px; text-decoration: none; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 20px; min-width: 0; }
+.grid2 { display: grid; grid-template-columns: 1.35fr 1fr; gap: 16px; }
+.label { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--text-2); font-weight: 600; }
+
+/* match card */
+.mc-top { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; }
+.mc-teams { display: grid; grid-template-columns: 1fr auto; gap: 10px 16px; align-items: center; }
+.mc-teams .t { font-weight: 700; font-size: 18px; }
+.mc-teams .t.us { color: var(--text); }
+.mc-teams .t.them { color: var(--text-2); font-weight: 600; }
+.mc-teams .s { font: 400 30px/1 var(--display); font-variant-numeric: tabular-nums; text-align: right; }
+.mc-teams .s small { font: 500 14px Inter, system-ui, sans-serif; color: var(--muted); margin-left: 6px; }
+.verdict { margin: 16px 0 0; padding-top: 14px; border-top: 1px solid var(--line); display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-weight: 600; }
+.stars { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+.star { background: var(--surface-2); border-radius: 10px; padding: 10px 12px; }
+.star b { display: block; font-size: 15px; }
+.star span { font-size: 13px; color: var(--text-2); }
+.chip { display: inline-block; min-width: 28px; text-align: center; font-size: 12px; font-weight: 700; border-radius: 6px; padding: 3px 7px; }
+.chip.W { color: var(--win); background: var(--win-bg); } .chip.L { color: var(--loss); background: var(--loss-bg); }
+.chip.NR, .chip.T { color: var(--nr); background: var(--nr-bg); }
+
+/* season */
+.season-nums { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 12px 0 18px; }
+.season-nums div { background: var(--surface-2); border-radius: 6px; padding: 10px 12px; border-top: 2px solid var(--line); }
+.season-nums div:nth-child(2) { border-top-color: var(--gold); }
+.season-nums b { display: block; font: 400 32px/1 var(--display); font-variant-numeric: tabular-nums; }
+.season-nums small { font-size: 12px; color: var(--text-2); text-transform: uppercase; letter-spacing: .06em; }
+.form { display: flex; gap: 5px; flex-wrap: wrap; margin-top: 8px; }
+.comps { margin: 16px 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 6px; }
+.comps li { font-size: 12px; background: var(--surface-2); color: var(--text-2); padding: 4px 10px; border-radius: 999px; }
+
+/* performers */
+.perf { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.p-card { position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 18px; text-decoration: none; color: var(--text);
+  display: grid; grid-template-columns: auto 1fr; gap: 14px; align-items: center; overflow: hidden; }
+.p-card::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 4px; background: var(--gold); }
+.p-card .medal { position: absolute; top: 14px; right: 14px; width: 22px; height: 22px; color: var(--gold); }
+.p-card:hover { border-color: var(--gold); }
+.avatar { width: 54px; height: 54px; border-radius: 50%; display: grid; place-items: center; background: var(--ink); color: var(--gold);
+  font: 400 22px/1 var(--display); box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--gold); }
+.p-card .v { font: 400 40px/1 var(--display); color: var(--text); font-variant-numeric: tabular-nums; }
+.p-card .n { font-weight: 700; margin-top: 2px; }
+.p-card .note { font-size: 13px; color: var(--text-2); }
+
+/* results list */
+.res { list-style: none; margin: 0; padding: 0; }
+.res li { display: grid; grid-template-columns: 92px 1fr auto auto; gap: 14px; align-items: center; padding: 12px 4px; border-bottom: 1px solid var(--line); }
+.res li:last-child { border-bottom: 0; }
+.res .d { font-size: 13px; color: var(--text-2); }
+.res .o { font-weight: 600; min-width: 0; }
+.res .o small { display: block; font-weight: 400; font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.res .sc { font-variant-numeric: tabular-nums; font-size: 14px; color: var(--text-2); text-align: right; white-space: nowrap; }
+
+/* placeholders */
+.ph { border: 2px dashed var(--line); border-radius: 6px; padding: 18px; color: var(--text-2); background: repeating-linear-gradient(135deg, transparent 0 12px, rgb(127 127 127 / .04) 12px 24px); }
+.ph .ph-tag { display: inline-block; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--accent);
+  border: 1px solid currentColor; border-radius: 999px; padding: 1px 8px; margin-bottom: 8px; }
+.about { display: grid; grid-template-columns: 1.3fr 1fr; gap: 16px; }
+.about p { margin: 0 0 10px; }
+.sponsors { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.sponsor { height: 90px; display: grid; place-items: center; font-weight: 700; color: var(--muted); }
+
+/* join band + footer */
+.join { margin-top: 50px; color: var(--on-ink); background: linear-gradient(115deg, transparent 0 72%, var(--orange) 72% 80%, transparent 80% 81%, var(--gold) 81% 81.8%, transparent 81.8%), var(--ink); }
+.join .wrap { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 34px 16px; flex-wrap: wrap; }
+.join h2 { font: 400 42px/1.05 var(--display); margin: 0 0 6px; }
+.join p { margin: 0; font-weight: 500; }
+.join .btn { background: var(--orange); color: #1b0d05; }
+footer { border-top: 1px solid var(--gold); background: var(--ink); color: var(--on-ink-2); font-size: 14px; }
+footer .wrap { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; padding: 28px 16px; }
+footer a { color: var(--on-ink); }
+.about-text p { margin: 0 0 12px; }
+.about-photo { width: 100%; height: 100%; object-fit: cover; border-radius: 6px; min-height: 220px; }
+.lead { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
+.lead div { background: var(--surface-2); border-radius: 6px; padding: 10px 14px; }
+.lead small { display: block; font-size: 12px; color: var(--text-2); text-transform: uppercase; letter-spacing: .06em; }
+.sponsor { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 14px; text-decoration: none; color: var(--text-2); text-align: center; }
+.sponsor img { max-height: 62px; width: auto; margin: 0 auto; object-fit: contain; }
+.socials a { margin-right: 12px; }
+.preview-note { background: #fff4d6; color: #5a4300; font-size: 14px; padding: 8px 16px; text-align: center; }
+
+@media (max-width: 900px) {
+  .hero { background: var(--ink); }
+  .hero::before { left: auto; right: -200px; }
+  .hero .wrap { grid-template-columns: 1fr; }
+  .crest { display: none; }
+  .grid2, .about { grid-template-columns: 1fr; }
+  .perf { grid-template-columns: 1fr 1fr; }
+  .sponsors { grid-template-columns: 1fr 1fr; }
+  nav.main { display: none; position: absolute; top: 64px; left: 0; right: 0; background: var(--ink); flex-direction: column; padding: 8px 16px 14px; }
+  nav.main.open { display: flex; }
+  .menu-btn { display: block; }
+}
+@media (max-width: 560px) {
+  .perf { grid-template-columns: 1fr; }
+  .season-nums { grid-template-columns: repeat(2, 1fr); }
+  .res li { grid-template-columns: 1fr auto; }
+  .res .d { grid-column: 1 / -1; }
+  .res .sc { display: none; }
+  .hero-stats { gap: 22px; }
+  .hero-stats div b { font-size: 36px; }
+  .stars { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="logo.png" alt=""><b id="brandName"></b></a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mainNav">Menu</button>
+    <nav class="main" id="mainNav" aria-label="Main">
+      <a href="./" aria-current="page">Home</a>
+      <a href="stats/#players">Squad</a>
+      <a href="stats/">Results &amp; stats</a>
+      <a href="#about" data-needs="about">About</a>
+      <a href="#join" data-needs="contact">Join us</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow" id="eyebrow"></p>
+      <h1 id="heroName"></h1>
+      <p class="tagline" id="tagline"></p>
+      <div class="chips" id="leagueChips"></div>
+      <div class="hero-stats" id="heroStats"></div>
+      <div class="btns">
+        <a class="btn primary" href="stats/">Results &amp; stats</a>
+        <a class="btn ghost" href="stats/#players">Meet the squad</a>
+      </div>
+    </div>
+    <img class="crest" src="logo.png" alt="">
+  </div>
+</section>
+
+<main>
+  <section class="block">
+    <div class="wrap grid2">
+      <div>
+        <div class="sec-head"><h2>Latest <span>result</span></h2><a href="stats/">All results →</a></div>
+        <div class="card" id="latest"></div>
+      </div>
+      <div>
+        <div class="sec-head"><h2><b id="seasonYear" style="font-weight:inherit"></b> <span>season</span></h2></div>
+        <div class="card" id="season"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <div class="sec-head"><h2>Top <span>performers</span> <span id="perfYear" style="color:var(--text-2)"></span></h2><a href="stats/#players">Every player →</a></div>
+      <div class="perf" id="perf"></div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <div class="sec-head"><h2>Recent <span>matches</span></h2><a href="stats/">All results →</a></div>
+      <div class="card" style="padding:6px 16px"><ul class="res" id="recent"></ul></div>
+    </div>
+  </section>
+
+  <section class="block" id="about" hidden>
+    <div class="wrap">
+      <div class="sec-head"><h2>About <span>the club</span></h2></div>
+      <div class="about" id="aboutGrid">
+        <div class="card about-text" id="aboutText"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="sponsorsBlock" hidden>
+    <div class="wrap">
+      <div class="sec-head"><h2>Our <span>sponsors</span></h2></div>
+      <div class="sponsors" id="sponsors"></div>
+    </div>
+  </section>
+</main>
+
+<section class="join" id="join">
+  <div class="wrap">
+    <div><h2>Want to play with us?</h2><p>New players, sponsors and friendly fixtures are always welcome.</p></div>
+    <a class="btn" id="joinBtn" href="#" hidden>Get in touch</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div><b style="color:var(--on-ink)" id="footName"></b><br><span id="footLeagues"></span></div>
+    <div>Stats from <a href="https://cricclubs.com" target="_blank" rel="noopener">CricClubs</a> · <span id="updated"></span>
+      <div class="socials" id="socials"></div></div>
+  </div>
+</footer>
+
+<script>
+const DATA = /*__DATA__*/null;
+const SITE = DATA.site || {};
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const team = t => String(t || "").replace(/\s+(?!CC$|XI$|FC$)[A-Z]{3,5}$/, "");
+const fmtDate = (d, o = { month: "short", day: "numeric", year: "numeric" }) => new Date(d + "T12:00:00").toLocaleDateString(undefined, o);
+const score = s => s ? `${s.r}/${s.w}<small>${s.o} ov</small>` : "–";
+const initials = n => n.split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0].toUpperCase()).join("");
+const playerUrl = n => "stats/#player=" + encodeURIComponent(n);
+const word = { W: "Won", L: "Lost", NR: "No result", T: "Tied" };
+const safeUrl = u => /^(https?:|mailto:|tel:)/i.test(u || "") ? u : "";
+
+// ---------- club details from site.json ----------
+const club = SITE.club_name || "The Squad Eleven Cricket Club";
+const short = SITE.short_name || "The Squad Eleven";
+const split = short.lastIndexOf(" ");
+const twoTone = split > 0 ? `${esc(short.slice(0, split))} <span>${esc(short.slice(split + 1))}</span>` : esc(short);
+$("#brandName").innerHTML = twoTone;
+$("#heroName").innerHTML = twoTone;
+$("#footName").textContent = club;
+$(".crest").alt = club + " crest";
+$("#eyebrow").textContent = "Cricket club" + (SITE.location ? " · " + SITE.location : "");
+$("#tagline").textContent = SITE.tagline || `Playing in the ${DATA.leagues.join(" and ")} since ${DATA.all_time.since}.`;
+$("#footLeagues").textContent = DATA.leagues.join(" · ");
+$("#menuBtn").onclick = () => { const n = $("#mainNav"); n.classList.toggle("open"); $("#menuBtn").setAttribute("aria-expanded", n.classList.contains("open")); };
+
+// about: text, leadership, photo
+const about = (SITE.about || []).filter(Boolean);
+const lead = [["Captain", SITE.captain], ["Vice-captain", SITE.vice_captain]].filter(x => x[1]);
+if (about.length || lead.length || SITE.team_photo) {
+  $("#about").hidden = false;
+  $("#aboutText").innerHTML = about.map(p => `<p>${esc(p)}</p>`).join("") +
+    (lead.length ? `<div class="lead">${lead.map(([k, v]) => `<div><small>${k}</small><b>${esc(v)}</b></div>`).join("")}</div>` : "");
+  if (SITE.team_photo) $("#aboutGrid").insertAdjacentHTML("beforeend", `<img class="about-photo" src="${esc(SITE.team_photo)}" alt="${esc(club)} team photo">`);
+  else $("#aboutGrid").style.gridTemplateColumns = "1fr";
+}
+
+// sponsors
+const sponsors = (SITE.sponsors || []).filter(s => s && (s.name || s.logo));
+if (sponsors.length) {
+  $("#sponsorsBlock").hidden = false;
+  $("#sponsors").innerHTML = sponsors.map(s => {
+    const inner = s.logo ? `<img src="${esc(s.logo)}" alt="${esc(s.name || "Sponsor")}">` : `<b>${esc(s.name)}</b>`;
+    return safeUrl(s.url) ? `<a class="sponsor" href="${esc(s.url)}" target="_blank" rel="noopener">${inner}</a>` : `<div class="sponsor">${inner}</div>`;
+  }).join("");
+}
+
+// contact + socials
+const c = SITE.contact || {};
+const wa = c.whatsapp ? (/^https?:/i.test(c.whatsapp) ? c.whatsapp : "https://wa.me/" + String(c.whatsapp).replace(/\D/g, "")) : "";
+const joinHref = c.join_link || (c.email ? "mailto:" + c.email : "") || wa;
+if (safeUrl(joinHref)) { $("#joinBtn").href = joinHref; $("#joinBtn").hidden = false; if (/^https?:/i.test(joinHref)) $("#joinBtn").target = "_blank"; }
+else { $("#join").hidden = true; }
+const links = [["Instagram", c.instagram], ["Facebook", c.facebook], ["YouTube", c.youtube], ["WhatsApp", wa], ["Email", c.email ? "mailto:" + c.email : ""]]
+  .filter(([, u]) => safeUrl(u));
+$("#socials").innerHTML = links.map(([k, u]) => `<a href="${esc(u)}" ${/^https?:/i.test(u) ? 'target="_blank" rel="noopener"' : ""}>${k}</a>`).join("");
+document.querySelectorAll("[data-needs]").forEach(a => {
+  if ((a.dataset.needs === "about" && $("#about").hidden) || (a.dataset.needs === "contact" && $("#join").hidden)) a.remove();
+});
+
+// ---------- match data ----------
+const a = DATA.all_time;
+$("#leagueChips").innerHTML = DATA.leagues.map(l => `<span class="chip-l">${esc(l)}</span>`).join("");
+$("#heroStats").innerHTML = [[a.p, "Matches since " + a.since], [a.w, "Wins"], [a.players, "Players"]]
+  .map(([v, k]) => `<div><b>${v}</b><small>${k}</small></div>`).join("");
+
+const L = DATA.latest;
+if (L) {
+  const rows = L.batted_first ? [["us", short, L.us], ["them", team(L.opponent), L.them]] : [["them", team(L.opponent), L.them], ["us", short, L.us]];
+  $("#latest").innerHTML = `<div class="mc-top"><span class="label">${esc(L.series)}</span><span class="label">${fmtDate(L.date, { weekday: "short", month: "short", day: "numeric" })}</span></div>
+    <div class="mc-teams">${rows.map(([cl, n, s]) => `<div class="t ${cl}">${esc(n)}</div><div class="s">${score(s)}</div>`).join("")}</div>
+    <div class="verdict"><span class="chip ${L.result}">${L.result}</span> ${word[L.result] || ""} ${esc(L.margin && L.margin !== "No result" ? L.margin : "")}
+      ${safeUrl(L.url) ? `<a href="${esc(L.url)}" target="_blank" rel="noopener" style="margin-left:auto;font-size:14px">Scorecard ↗</a>` : ""}</div>
+    <div class="stars">
+      ${L.top_bat ? `<div class="star"><span>Top bat</span><b><a href="${playerUrl(L.top_bat.name)}">${esc(L.top_bat.name)}</a></b><span>${L.top_bat.r}${L.top_bat.out ? "" : "*"} off ${L.top_bat.b}</span></div>` : ""}
+      ${L.top_bowl ? `<div class="star"><span>Top bowler</span><b><a href="${playerUrl(L.top_bowl.name)}">${esc(L.top_bowl.name)}</a></b><span>${L.top_bowl.w}/${L.top_bowl.r}</span></div>` : ""}
+    </div>`;
+}
+
+const r = DATA.record;
+$("#seasonYear").textContent = DATA.season;
+$("#perfYear").textContent = DATA.season;
+$("#season").innerHTML = `<div class="label">Record</div>
+  <div class="season-nums"><div><b>${r.p}</b><small>Played</small></div><div><b>${r.w}</b><small>Won</small></div>
+    <div><b>${r.l}</b><small>Lost</small></div><div><b>${r.pct ?? "–"}%</b><small>Win rate</small></div></div>
+  <div class="label">Last ${DATA.form.length} · oldest → newest</div>
+  <div class="form">${DATA.form.map(x => `<span class="chip ${x}">${x}</span>`).join("")}</div>
+  <div class="label" style="margin-top:16px">Competitions</div>
+  <ul class="comps">${DATA.competitions.map(x => `<li>${esc(x)}</li>`).join("")}</ul>`;
+
+const medal = '<svg class="medal" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 2h10v2h3v3a5 5 0 0 1-4.6 5A5 5 0 0 1 13 14.9V17h3v3H8v-3h3v-2.1A5 5 0 0 1 8.6 12 5 5 0 0 1 4 7V4h3V2zm0 4H6v1a3 3 0 0 0 1.4 2.5A6 6 0 0 1 7 7.5V6zm10 0v1.5a6 6 0 0 1-.4 2A3 3 0 0 0 18 7V6h-1z"/></svg>';
+$("#perf").innerHTML = DATA.performers.map(p => `<a class="p-card" href="${playerUrl(p.name)}">${medal}
+    <div class="avatar">${esc(initials(p.name))}</div>
+    <div><div class="label">${esc(p.label)}</div><div class="v">${esc(p.value)}</div><div class="n">${esc(p.name)}</div><div class="note">${esc(p.note)}</div></div></a>`).join("");
+
+$("#recent").innerHTML = DATA.recent.map(m => `<li><span class="d">${fmtDate(m.date, { month: "short", day: "numeric", year: "numeric" })}</span>
+  <span class="o">v ${esc(team(m.opponent))}<small>${esc(m.series)}</small></span>
+  <span class="sc">${m.us ? `${m.us.r}/${m.us.w} · ${m.them.r}/${m.them.w}` : ""}</span>
+  <span class="chip ${m.result}" title="${esc(word[m.result] + " " + (m.margin || ""))}">${m.result}</span></li>`).join("");
+
+$("#updated").textContent = "Updated " + fmtDate(String(DATA.updated || DATA.generated).slice(0, 10));
+</script>
+</body>
+</html>
