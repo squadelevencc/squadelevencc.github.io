@@ -188,17 +188,35 @@
       return n;
     }
     const thisYear = new Date().getFullYear();
+    const years = [thisYear + 1, thisYear];
+    async function readFixtures(u, league, keepIds, club) {
+      try {
+        const html = await get(u), doc = parse(html);
+        if (keepIds) seriesIds(doc, u, club).forEach(i => keepIds.add(i));
+        const n = fixtureBlocks(doc, u, league);
+        const pg = { u: u.replace(/^https:\/\/[^/]+/, ""), found: n };
+        if (n && fixturePages.filter(x => x.html).length < 4) pg.html = slim(html).slice(0, 150000);
+        fixturePages.push(pg);
+      } catch (e) { fixturePages.push({ u: u.replace(/^https:\/\/[^/]+/, ""), found: 0, error: String(e.message || e).slice(0, 200) }); }
+      await sleep(300);
+    }
     for (const src of CFG.sources) {
+      const club = clubOf(src.url);
       const clubPath = new URL(src.url).pathname.split("/").filter(Boolean)[0];
-      const base = "https://" + location.host + "/" + clubPath + "/fixtures.do?league=0&clubId=" + src.club_id;
-      for (const u of [base, base + "&year=" + thisYear, base + "&year=" + (thisYear + 1)]) {
+      const root = "https://" + location.host + "/" + clubPath + "/fixtures.do?clubId=" + src.club_id;
+      // 1. the default schedule pages tell us which tournaments are current
+      const ids = new Set();
+      for (const y of years) {
         say("Looking for upcoming " + esc(src.league) + " fixtures…");
-        try {
-          const html = await get(u), doc = parse(html);
-          const n = fixtureBlocks(doc, u, src.league);
-          if (fixturePages.length < 6) fixturePages.push({ u: u.replace(/^https:\/\/[^/]+/, ""), found: n, html: slim(html).slice(0, 150000) });
-        } catch (e) { fixturePages.push({ u: u.replace(/^https:\/\/[^/]+/, ""), found: 0, error: String(e.message || e).slice(0, 200) }); }
-        await sleep(350);
+        await readFixtures(root + "&league=0&year=" + y, src.league, ids, club);
+      }
+      // 2. open each current tournament's schedule, as CricClubs' own Schedule page does
+      const list = [...ids].sort((a, b) => b - a).slice(0, 10);
+      let k = 0;
+      for (const id of list) {
+        k++;
+        say("Checking " + esc(src.league) + " schedules: " + k + " of " + list.length + "…");
+        for (const y of years) await readFixtures(root + "&league=" + id + "&year=" + y, src.league, null, club);
       }
     }
     if (/fixtures|schedule/i.test(location.pathname)) {

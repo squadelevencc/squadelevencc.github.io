@@ -112,10 +112,10 @@ def _date(text):
     return None
 
 
-def next_fixture(items, team_re, today=None):
-    """The earliest upcoming Squad Eleven fixture, from the blocks the update button collected."""
+def upcoming_fixtures(items, team_re, today=None):
+    """Every upcoming Squad Eleven fixture, earliest first, from the blocks the update button collected."""
     today = today or (datetime.now(timezone.utc) - timedelta(hours=5)).date()  # Michigan time
-    best = None
+    found = []
     for it in items or []:
         text, lines = it.get("text", ""), [l for l in it.get("lines", []) if l.strip()]
         if DONE_RX.search(text):
@@ -148,16 +148,29 @@ def next_fixture(items, team_re, today=None):
         opponent = re.sub(r"^(?:v|vs)\.?\s+", "", opponent, flags=re.I).strip(" -|·")
         if not opponent:
             continue
-        ground = next((re.sub(r"^(?:venue|ground)\s*:?\s*", "", l, flags=re.I) for l in lines
-                       if GROUND_RX.search(l) and not team_re.search(l) and opponent not in l), "")
+        ground = next((l.split("@", 1)[1].strip() for l in lines if "@" in l and not team_re.search(l)), "") or \
+            next((re.sub(r"^(?:venue|ground)\s*:?\s*", "", l, flags=re.I) for l in lines
+                  if GROUND_RX.search(l) and not team_re.search(l) and opponent not in l and not SERIES_RX.search(l)), "")
+        ground = re.split(r"\s+(?:umpires?|scorers?|referee|toss|weather)\b", ground, maxsplit=1, flags=re.I)[0].strip(" :-|·,")
         series = next((l for l in lines if SERIES_RX.search(l) and not team_re.search(l) and opponent not in l
-                       and l != ground and not _date(l)), "")
-        key = (d, t[0] if t else "99")
-        if best is None or key < best[0]:
-            when = d.strftime("%a, %b ") + str(d.day) + (f" · {time_txt}" if time_txt else "")
-            best = (key, {"date": d.isoformat(), "when": when, "opponent": opponent, "ground": ground[:80],
-                          "series": series[:80] or it.get("league", ""), "url": it.get("url", "")})
-    return best[1] if best else None
+                       and "@" not in l and ground not in l and not _date(l)), "")
+        mins = (int(t[1]) % 12 + (12 if (t[3] or "").lower().startswith("p") else 0)) * 60 + int(t[2]) if t else 24 * 60
+        when = d.strftime("%a, %b ") + str(d.day) + (f" · {time_txt}" if time_txt else "")
+        found.append(((d, mins), {"date": d.isoformat(), "day": d.strftime("%a, %b ") + str(d.day), "time": time_txt, "when": when,
+                                  "opponent": opponent, "ground": ground[:80], "series": series[:80] or it.get("league", ""),
+                                  "url": it.get("url", "")}))
+    seen, out = set(), []
+    for _, f in sorted(found, key=lambda x: x[0]):
+        k = (f["date"], f["opponent"].lower())
+        if k not in seen:
+            seen.add(k); out.append(f)
+    return out
+
+
+def next_fixture(items, team_re, today=None):
+    """The earliest upcoming Squad Eleven fixture, or None."""
+    up = upcoming_fixtures(items, team_re, today)
+    return up[0] if up else None
 
 
 if __name__ == "__main__":

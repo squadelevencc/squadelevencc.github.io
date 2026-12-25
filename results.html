@@ -295,7 +295,7 @@ tbody tr:hover { background: var(--surface-2); }
     <nav class="main" id="mainNav" aria-label="Main">
       <a href="../">Home</a>
       <a href="../squad/">Squad</a>
-      <a href="../results/" data-mode="results">Results</a>
+      <a href="../matches/" data-mode="results">Matches</a>
       <a href="../stats/" data-mode="stats">Stats</a>
       <a href="../#about">About</a>
       <a href="../#join" data-needs="contact">Join us</a>
@@ -313,6 +313,11 @@ tbody tr:hover { background: var(--surface-2); }
 </section>
 
 <main class="wrap">
+  <div class="card stats-card" data-only="results" id="upcomingCard" style="margin-top:24px" hidden>
+    <h3 style="font:400 24px/1.1 var(--display);margin:0 0 12px">Upcoming</h3>
+    <div class="scroll"><table class="res-tbl" id="upcoming"></table></div>
+  </div>
+
   <div class="filters">
     <select id="fLeague" aria-label="League"></select>
     <select id="fSeason" aria-label="Season"></select>
@@ -336,8 +341,8 @@ tbody tr:hover { background: var(--surface-2); }
     <div class="scroll"><table id="stats"></table></div>
   </div>
 
-  <div class="card stats-card" data-only="results">
-    <h3 style="font:400 24px/1.1 var(--display);margin:0 0 12px" id="resultsTitle">Matches</h3>
+  <div class="card stats-card" data-only="results" id="results-card">
+    <h3 style="font:400 24px/1.1 var(--display);margin:0 0 12px" id="resultsTitle">Results</h3>
     <div class="scroll"><table class="res-tbl" id="results"></table></div>
   </div>
 </main>
@@ -385,7 +390,7 @@ document.querySelectorAll("[data-needs]").forEach(a => {
 });
 const seasons = uniq(all.map(m => m.date.slice(0, 4))).sort().reverse();
 $("#eyebrowText").textContent = MODE === "stats" ? "Batting · Bowling · Fielding" : "Every match since " + (seasons.at(-1) || "");
-$("#pageTitle").innerHTML = MODE === "stats" ? 'Player <span style="color:var(--orange)">stats</span>' : 'Match <span style="color:var(--orange)">results</span>';
+$("#pageTitle").innerHTML = MODE === "stats" ? 'Player <span style="color:var(--orange)">stats</span>' : 'Fixtures &amp; <span style="color:var(--orange)">results</span>';
 const upd = DATA.status?.time || DATA.generated;
 $("#updated").textContent = `${all.length} matches · updated ${new Date(upd).toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" })} from CricClubs`;
 const failed = (DATA.status?.sources || []).filter(s => s.error);
@@ -514,13 +519,26 @@ function results(ms) {
     `<tr><td colspan="7" class="l muted">No matches for this filter</td></tr>`}</tbody>`;
 }
 
+// ---------- upcoming fixtures (not affected by the filters) ----------
+function upcoming() {
+  const today = new Date(Date.now() - 5 * 3600e3).toISOString().slice(0, 10);
+  const up = (DATA.upcoming || []).filter(f => f.date >= today);
+  if (!$("#upcomingCard") || !up.length) return;
+  $("#upcomingCard").hidden = false;
+  $("#upcoming").innerHTML = `<thead><tr><th class="l">Date</th><th class="l">Time</th><th class="l">Opponent</th><th class="l">Competition</th><th class="l">Ground</th></tr></thead>
+    <tbody>${up.map(f => `<tr><td class="l">${esc(f.day || f.when)}</td><td class="l">${esc(f.time || "–")}</td><td class="l opp">${esc(shortTeam(f.opponent))}</td>
+      <td class="l muted comp">${esc(f.series || "")}</td><td class="l">${esc(f.ground || "–")}</td></tr>`).join("")}</tbody>`;
+}
+if (MODE === "results") upcoming();
+if (MODE === "results" && location.hash === "#results") setTimeout(() => document.getElementById("results-card").scrollIntoView(), 50);
+
 // ---------- draw everything ----------
 function render() {
   const ms = filtered();
   if (MODE === "results") {
     kpis(ms);
     results(ms);
-    $("#resultsTitle").textContent = `${ms.length} match${ms.length === 1 ? "" : "es"}`;
+    $("#resultsTitle").innerHTML = `Results <span style="font:500 15px Inter,system-ui,sans-serif;color:var(--text-2)">· ${ms.length} match${ms.length === 1 ? "" : "es"}</span>`;
     return;
   }
   current = players(ms);

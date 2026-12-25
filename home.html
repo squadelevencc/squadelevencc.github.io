@@ -137,6 +137,8 @@ section.block { padding: 46px 0 6px; }
 .res .o { font-weight: 600; min-width: 0; }
 .res .o small { display: block; font-weight: 400; font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .res .sc { font-variant-numeric: tabular-nums; font-size: 14px; color: var(--text-2); text-align: right; white-space: nowrap; }
+.res.up li { grid-template-columns: 92px 1fr auto; }
+.res .d small { display: block; font-size: 12px; color: var(--muted); }
 
 /* placeholders */
 .ph { border: 2px dashed var(--line); border-radius: 6px; padding: 18px; color: var(--text-2); background: repeating-linear-gradient(135deg, transparent 0 12px, rgb(127 127 127 / .04) 12px 24px); }
@@ -210,7 +212,7 @@ footer a { color: var(--on-ink); }
     <nav class="main" id="mainNav" aria-label="Main">
       <a href="./" aria-current="page">Home</a>
       <a href="squad/">Squad</a>
-      <a href="results/">Results</a>
+      <a href="matches/">Matches</a>
       <a href="stats/">Stats</a>
       <a href="#about">About</a>
       <a href="#join" data-needs="contact">Join us</a>
@@ -228,7 +230,7 @@ footer a { color: var(--on-ink); }
       <div class="chips" id="leagueChips"></div>
       <div class="hero-stats" id="heroStats"></div>
       <div class="btns">
-        <a class="btn primary" href="results/">Results</a>
+        <a class="btn primary" href="matches/">Matches</a>
         <a class="btn ghost" href="squad/">Meet the squad</a>
         <a class="btn ghost" href="stats/">Stats</a>
       </div>
@@ -241,7 +243,7 @@ footer a { color: var(--on-ink); }
   <section class="block">
     <div class="wrap grid2">
       <div>
-        <div class="sec-head"><h2>Latest <span>result</span></h2><a href="results/">All results →</a></div>
+        <div class="sec-head"><h2>Latest <span>result</span></h2><a href="matches/#results">All results →</a></div>
         <div class="card" id="latest"></div>
       </div>
       <div>
@@ -261,11 +263,11 @@ footer a { color: var(--on-ink); }
   <section class="block">
     <div class="wrap grid2">
       <div>
-        <div class="sec-head"><h2>Recent <span>matches</span></h2><a href="results/">All results →</a></div>
+        <div class="sec-head"><h2>Recent <span>matches</span></h2><a href="matches/#results">All results →</a></div>
         <div class="card" style="padding:6px 16px"><ul class="res" id="recent"></ul></div>
       </div>
       <div id="fixtures">
-        <div class="sec-head"><h2>Next <span>match</span></h2></div>
+        <div class="sec-head"><h2>Next <span>match</span></h2><a href="matches/">Full schedule →</a></div>
         <div id="nextMatch"></div>
       </div>
     </div>
@@ -344,15 +346,22 @@ $("#aboutPhoto").innerHTML = SITE.team_photo
   : `<div class="ph" style="display:grid;place-items:center;min-height:200px;height:100%;text-align:center"><div><span class="ph-tag">Team photo</span><p style="margin:0">Our squad photo is coming soon</p></div></div>`;
 
 // next match (filled in automatically once fixtures are collected)
-const N = DATA.next && DATA.next.date >= new Date().toISOString().slice(0, 10) ? DATA.next : null;
+const todayIso = new Date(Date.now() - 5 * 3600e3).toISOString().slice(0, 10);
+const UP = (DATA.upcoming || (DATA.next ? [DATA.next] : [])).filter(f => f.date >= todayIso).slice(0, 5);
+const N = UP[0] || null;
 $("#nextMatch").innerHTML = N
   ? `<div class="card"><div class="mc-top"><span class="label">${esc(N.series || "")}</span><span class="label">${esc(N.when || "")}</span></div>
       <div class="mc-teams"><div class="t us">${esc(short)}</div><div></div><div class="t them">v ${esc(team(N.opponent))}</div><div></div></div>
       ${N.ground ? `<div class="verdict" style="font-weight:500">📍 ${esc(N.ground)}</div>` : ""}
-      ${safeUrl(N.url) ? `<div style="margin-top:10px"><a href="${esc(N.url)}" target="_blank" rel="noopener" style="font-size:14px">Match page ↗</a></div>` : ""}</div>`
+      ${safeUrl(N.url) ? `<div style="margin-top:10px"><a href="${esc(N.url)}" target="_blank" rel="noopener" style="font-size:14px">Match page ↗</a></div>` : ""}</div>
+    ${UP.length > 1 ? `<div class="label" style="margin:18px 0 8px">Then</div>
+      <div class="card" style="padding:6px 16px"><ul class="res up">${UP.slice(1).map(f => `<li>
+        <span class="d">${esc(f.day || f.when)}${f.time ? `<small>${esc(f.time)}</small>` : ""}</span>
+        <span class="o">v ${esc(team(f.opponent))}<small>${esc(f.series || "")}</small></span>
+        <span class="sc">${f.ground ? "📍 " + esc(f.ground) : ""}</span></li>`).join("")}</ul></div>` : ""}`
   : `<div class="ph"><span class="ph-tag">Coming up</span>
       <p style="margin:0 0 6px"><b>No match scheduled right now.</b></p>
-      <p style="margin:0">Our next fixture will show here once it's announced. Catch up on every game on the <a href="results/">Results</a> page.</p></div>`;
+      <p style="margin:0">Our next fixture will show here once it's announced. Catch up on every game on the <a href="matches/">Matches</a> page.</p></div>`;
 
 // sponsors
 const sponsors = (SITE.sponsors || []).filter(s => s && (s.name || s.logo));

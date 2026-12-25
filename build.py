@@ -15,7 +15,7 @@ from urllib.parse import quote
 
 from bs4 import BeautifulSoup
 
-from home_data import home_data, next_fixture
+from home_data import home_data, next_fixture, upcoming_fixtures
 
 ROOT = pathlib.Path(__file__).resolve().parent
 RAW = ROOT / "data" / "raw"
@@ -407,13 +407,22 @@ def main():
     (SITE / "stats").mkdir(parents=True)
     # Results & stats page, in the website's design.
     stats = {"site": json.loads((ROOT / "site.json").read_text(encoding="utf-8")) if (ROOT / "site.json").exists() else {},
-             "matches": matches, "generated": data["generated"], "status": status}
+             "matches": matches, "generated": data["generated"], "status": status,
+             "upcoming": upcoming_fixtures(json.loads((ROOT / "data" / "fixtures.json").read_text(encoding="utf-8")).get("items", [])
+                                           if (ROOT / "data" / "fixtures.json").exists() else [], team_re)}
     tpl = (ROOT / "results.html").read_text(encoding="utf-8")
-    for mode, title in (("results", "Results"), ("stats", "Stats")):
+    for mode, folder, title in (("results", "matches", "Matches"), ("stats", "stats", "Stats")):
         page = tpl.replace("/*__DATA__*/null", json.dumps({**stats, "mode": mode}).replace("</", "<\\/")).replace(
             "__CLUB__", html.escape(stats["site"].get("club_name") or cfg["team_name"])).replace("__TITLE__", title)
-        (SITE / mode).mkdir(exist_ok=True)
-        (SITE / mode / "index.html").write_text(page, encoding="utf-8")
+        (SITE / folder).mkdir(exist_ok=True)
+        (SITE / folder / "index.html").write_text(page, encoding="utf-8")
+    # The page used to live at /results/; keep that address working.
+    (SITE / "results").mkdir(exist_ok=True)
+    (SITE / "results" / "index.html").write_text(
+        '<!doctype html><meta charset="utf-8"><title>Matches</title>'
+        '<meta http-equiv="refresh" content="0; url=../matches/">'
+        '<script>location.replace("../matches/" + location.hash)</script>'
+        '<a href="../matches/">Go to Matches</a>', encoding="utf-8")
     upd = (ROOT / "update.html").read_text(encoding="utf-8")
     (SITE / "update.html").write_text(upd.replace("__BOOKMARKLET__", bookmarklet(cfg).replace("&", "&amp;").replace('"', "&quot;")), encoding="utf-8")
 
@@ -423,7 +432,9 @@ def main():
     home.update({"site": site_cfg, "generated": data["generated"], "updated": status.get("time") or data["generated"]})
     fx_file = ROOT / "data" / "fixtures.json"
     fx = json.loads(fx_file.read_text(encoding="utf-8")) if fx_file.exists() else {}
-    home["next"] = next_fixture(fx.get("items", []), team_re)
+    upcoming = upcoming_fixtures(fx.get("items", []), team_re)
+    home["next"] = upcoming[0] if upcoming else None
+    home["upcoming"] = upcoming[:5]
     club = site_cfg.get("club_name") or cfg["team_name"]
     page = (ROOT / "home.html").read_text(encoding="utf-8")
     page = page.replace("/*__DATA__*/null", json.dumps(home).replace("</", "<\\/")).replace("__CLUB__", html.escape(club))
@@ -441,7 +452,7 @@ def main():
         elif src.exists():
             shutil.copy(src, SITE / extra)
 
-    print(f"Built the site (home, squad, results, stats, update page) with {len(matches)} matches.")
+    print(f"Built the site (home, squad, matches, stats, update page) with {len(matches)} matches.")
     for p in problems:
         print("  check:", p)
 
