@@ -1,5 +1,5 @@
 {
- "time": "2026-12-25T17:56:13.260Z",
+ "time": "2026-12-25T23:57:38.492Z",
  "sources": [
   {
    "league": "Michigan Cricket Association",
@@ -339,11 +339,6 @@
      "squad": 0
     },
     {
-     "u": "/farmingtoncc/listMatches.do?league=76&clubId=27071",
-     "links": 25,
-     "squad": 0
-    },
-    {
      "u": "/farmingtoncc/listMatches.do?league=75&clubId=27071",
      "links": 15,
      "squad": 0
@@ -456,6 +451,11 @@
     {
      "u": "/farmingtoncc/listMatches.do?league=50&clubId=27071",
      "links": 97,
+     "squad": 0
+    },
+    {
+     "u": "/farmingtoncc/listMatches.do?league=49&clubId=27071",
+     "links": 125,
      "squad": 0
     }
    ],
