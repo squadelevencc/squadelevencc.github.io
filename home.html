@@ -8,7 +8,7 @@
 <link rel="icon" href="logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=DM+Serif+Display&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root {
   color-scheme: light;
@@ -83,9 +83,8 @@ nav.main a[aria-current="page"] { color: var(--on-ink); box-shadow: inset 0 -2px
 /* ---------- sections ---------- */
 section.block { padding: 46px 0 6px; }
 .sec-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 18px; flex-wrap: wrap; }
-.sec-head h2 { font: 400 36px/1.05 var(--display); margin: 0; padding-bottom: 10px; position: relative; }
-.sec-head h2::after { content: ""; position: absolute; left: 0; bottom: 0; width: 44px; height: 4px; background: var(--orange); }
-.sec-head h2 span { color: inherit; }
+.sec-head h2 { font: 800 34px/1 "Barlow Condensed", "Arial Narrow", system-ui, sans-serif; text-transform: uppercase; letter-spacing: .01em; margin: 0; }
+.sec-head h2 span { color: var(--accent); }
 .sec-head a { font-weight: 600; font-size: 14px; text-decoration: none; }
 .card { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 20px; min-width: 0; }
 .grid2 { display: grid; grid-template-columns: 1.35fr 1fr; gap: 16px; }
@@ -213,7 +212,7 @@ footer a { color: var(--on-ink); }
       <a href="squad/">Squad</a>
       <a href="results/">Results</a>
       <a href="stats/">Stats</a>
-      <a href="#about" data-needs="about">About</a>
+      <a href="#about">About</a>
       <a href="#join" data-needs="contact">Join us</a>
     </nav>
   </div>
@@ -260,17 +259,24 @@ footer a { color: var(--on-ink); }
   </section>
 
   <section class="block">
-    <div class="wrap">
-      <div class="sec-head"><h2>Recent <span>matches</span></h2><a href="results/">All results →</a></div>
-      <div class="card" style="padding:6px 16px"><ul class="res" id="recent"></ul></div>
+    <div class="wrap grid2">
+      <div>
+        <div class="sec-head"><h2>Recent <span>matches</span></h2><a href="results/">All results →</a></div>
+        <div class="card" style="padding:6px 16px"><ul class="res" id="recent"></ul></div>
+      </div>
+      <div id="fixtures">
+        <div class="sec-head"><h2>Next <span>match</span></h2></div>
+        <div id="nextMatch"></div>
+      </div>
     </div>
   </section>
 
-  <section class="block" id="about" hidden>
+  <section class="block" id="about">
     <div class="wrap">
       <div class="sec-head"><h2>About <span>the club</span></h2></div>
       <div class="about" id="aboutGrid">
         <div class="card about-text" id="aboutText"></div>
+        <div id="aboutPhoto"></div>
       </div>
     </div>
   </section>
@@ -329,13 +335,23 @@ $("#menuBtn").onclick = () => { const n = $("#mainNav"); n.classList.toggle("ope
 // about: text, leadership, photo
 const about = (SITE.about || []).filter(Boolean);
 const lead = [["Captain", SITE.captain], ["Vice-captain", SITE.vice_captain]].filter(x => x[1]);
-if (about.length || lead.length || SITE.team_photo) {
-  $("#about").hidden = false;
-  $("#aboutText").innerHTML = about.map(p => `<p>${esc(p)}</p>`).join("") +
-    (lead.length ? `<div class="lead">${lead.map(([k, v]) => `<div><small>${k}</small><b>${esc(v)}</b></div>`).join("")}</div>` : "");
-  if (SITE.team_photo) $("#aboutGrid").insertAdjacentHTML("beforeend", `<img class="about-photo" src="${esc(SITE.team_photo)}" alt="${esc(club)} team photo">`);
-  else $("#aboutGrid").style.gridTemplateColumns = "1fr";
-}
+const at = DATA.all_time;
+const autoAbout = `${club} has played ${at.p} matches since ${at.since} in the ${DATA.leagues.join(" and ")} competitions, from league T20s and T30s to indoor Quik tournaments, winning ${at.w} of them along the way.`;
+$("#aboutText").innerHTML = (about.length ? about : [autoAbout]).map(p => `<p>${esc(p)}</p>`).join("") +
+  (lead.length ? `<div class="lead">${lead.map(([k, v]) => `<div><small>${k}</small><b>${esc(v)}</b></div>`).join("")}</div>` : "");
+$("#aboutPhoto").innerHTML = SITE.team_photo
+  ? `<img class="about-photo" src="${esc(SITE.team_photo)}" alt="${esc(club)} team photo">`
+  : `<div class="ph" style="display:grid;place-items:center;min-height:200px;height:100%;text-align:center"><div><span class="ph-tag">Team photo</span><p style="margin:0">Our squad photo is coming soon</p></div></div>`;
+
+// next match (filled in automatically once fixtures are collected)
+const N = DATA.next;
+$("#nextMatch").innerHTML = N
+  ? `<div class="card"><div class="mc-top"><span class="label">${esc(N.series || "")}</span><span class="label">${esc(N.when || "")}</span></div>
+      <div class="mc-teams"><div class="t us">${esc(short)}</div><div></div><div class="t them">v ${esc(team(N.opponent))}</div><div></div></div>
+      ${N.ground ? `<div class="verdict" style="font-weight:500">📍 ${esc(N.ground)}</div>` : ""}</div>`
+  : `<div class="ph"><span class="ph-tag">Coming up</span>
+      <p style="margin:0 0 6px"><b>No match scheduled right now.</b></p>
+      <p style="margin:0">Our next fixture will show here once it's announced. Catch up on every game on the <a href="results/">Results</a> page.</p></div>`;
 
 // sponsors
 const sponsors = (SITE.sponsors || []).filter(s => s && (s.name || s.logo));
