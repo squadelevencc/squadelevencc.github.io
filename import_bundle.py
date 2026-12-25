@@ -33,6 +33,16 @@ def main():
         index[key] = {"url": m.get("url", ""), "league": m.get("league", ""), "card": m.get("card", "")}
 
     INDEX.write_text(json.dumps(index, indent=1), encoding="utf-8")
+    if "fixtures" in bundle:  # newer update buttons also send upcoming fixtures
+        (ROOT / "data" / "fixtures.json").write_text(json.dumps(
+            {"time": bundle.get("generated"), "items": bundle.get("fixtures", [])}, indent=1), encoding="utf-8")
+        dbg = ROOT / "data" / "debug"
+        dbg.mkdir(parents=True, exist_ok=True)
+        for old in dbg.glob("fixtures_*.html"):
+            old.unlink()
+        for i, pg in enumerate(bundle.get("fixture_pages", [])):
+            (dbg / f"fixtures_{i}.html").write_text(f"<!-- {pg.get('u')} found={pg.get('found')} {pg.get('error') or ''} -->\n" + (pg.get("html") or ""), encoding="utf-8")
+        print(f"Saved {len(bundle.get('fixtures', []))} fixture entries.")
     STATUS.write_text(json.dumps({"time": bundle.get("generated"), "sources": bundle.get("sources", []),
                                   "new": added, "via": "button"}, indent=1), encoding="utf-8")
     print(f"Imported {len(bundle.get('matches', {}))} scorecards ({added} new). {len(index)} matches saved in total.")

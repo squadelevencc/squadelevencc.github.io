@@ -15,7 +15,7 @@ from urllib.parse import quote
 
 from bs4 import BeautifulSoup
 
-from home_data import home_data
+from home_data import home_data, next_fixture
 
 ROOT = pathlib.Path(__file__).resolve().parent
 RAW = ROOT / "data" / "raw"
@@ -421,6 +421,9 @@ def main():
     site_cfg = json.loads((ROOT / "site.json").read_text(encoding="utf-8")) if (ROOT / "site.json").exists() else {}
     home = home_data(matches)
     home.update({"site": site_cfg, "generated": data["generated"], "updated": status.get("time") or data["generated"]})
+    fx_file = ROOT / "data" / "fixtures.json"
+    fx = json.loads(fx_file.read_text(encoding="utf-8")) if fx_file.exists() else {}
+    home["next"] = next_fixture(fx.get("items", []), team_re)
     club = site_cfg.get("club_name") or cfg["team_name"]
     page = (ROOT / "home.html").read_text(encoding="utf-8")
     page = page.replace("/*__DATA__*/null", json.dumps(home).replace("</", "<\\/")).replace("__CLUB__", html.escape(club))

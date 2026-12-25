@@ -1,7 +1,9 @@
 """Work out everything the home page shows from data/matches.json."""
 import collections
 import json
+import re
 import sys
+from datetime import date, datetime, timedelta, timezone
 
 
 def balls(o):
@@ -81,6 +83,81 @@ def home_data(matches):
         "competitions": series_this,
         "leagues": sorted({m["league"] for m in matches}),
     }
+
+
+MONTHS = {m: i + 1 for i, m in enumerate(["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"])}
+DATE_PATTERNS = [
+    (re.compile(r"\b(\d{1,2})/(\d{1,2})/(\d{4})\b"), lambda m: date(int(m[3]), int(m[1]), int(m[2]))),
+    (re.compile(r"\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s+(\d{1,2}),?\s+(\d{4})\b", re.I),
+     lambda m: date(int(m[3]), MONTHS[m[1].lower()], int(m[2]))),
+    (re.compile(r"\b(\d{1,2})(?:st|nd|rd|th)?\s+(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?,?\s+(\d{4})\b", re.I),
+     lambda m: date(int(m[3]), MONTHS[m[2].lower()], int(m[1]))),
+]
+TIME_RX = re.compile(r"\b(\d{1,2}):(\d{2})\s*([ap]\.?m\.?)?", re.I)
+VS_RX = re.compile(r"\s+(?:v|vs)\.?\s+", re.I)
+GROUND_RX = re.compile(r"ground|field|park|oval|stadium|school|complex|cent(?:er|re)|venue|toca|academy|sports|arena|turf|college|university", re.I)
+SERIES_RX = re.compile(r"trophy|cup|league|series|t20|t30|f40|quik|glt|division|hundred|bash|premier|championship|tournament", re.I)
+DONE_RX = re.compile(r"won by|abandon|no result|\btied\b|super over|cancel|forfeit|walkover|conceded", re.I)
+LABEL_RX = re.compile(r"^(?:v|vs|vs\.|venue|ground|time|date|match|league|fixture|umpires?|scorer)\s*:?$", re.I)
+
+
+def _date(text):
+    for rx, make in DATE_PATTERNS:
+        m = rx.search(text)
+        if m:
+            try:
+                return make(m)
+            except ValueError:
+                pass
+    return None
+
+
+def next_fixture(items, team_re, today=None):
+    """The earliest upcoming Squad Eleven fixture, from the blocks the update button collected."""
+    today = today or (datetime.now(timezone.utc) - timedelta(hours=5)).date()  # Michigan time
+    best = None
+    for it in items or []:
+        text, lines = it.get("text", ""), [l for l in it.get("lines", []) if l.strip()]
+        if DONE_RX.search(text):
+            continue
+        d = _date(text)
+        if not d or d < today:
+            continue
+        t = TIME_RX.search(text)
+        time_txt = ""
+        if t:
+            ampm = (t[3] or "").replace(".", "").upper()
+            time_txt = f"{int(t[1])}:{t[2]}" + (f" {ampm}" if ampm else "")
+        # opponent: a "A v B" line, or the team name next to ours
+        opponent = ""
+        for l in lines:
+            if VS_RX.search(l) and team_re.search(l):
+                sides = [x.strip() for x in VS_RX.split(l, maxsplit=1)]
+                opponent = next((x for x in sides if not team_re.search(x)), "")
+                break
+        if not opponent:
+            idx = next((i for i, l in enumerate(lines) if team_re.search(l)), None)
+            def ok(l):
+                return (l and not team_re.search(l) and not LABEL_RX.match(l) and not _date(l) and not TIME_RX.fullmatch(l.strip())
+                        and not re.fullmatch(r"[\d\s:/.,-]+", l) and not GROUND_RX.search(l) and not SERIES_RX.search(l) and len(l) <= 60)
+            if idx is not None:
+                for j in (idx + 1, idx + 2, idx - 1, idx - 2):
+                    if 0 <= j < len(lines) and ok(lines[j]):
+                        opponent = lines[j]
+                        break
+        opponent = re.sub(r"^(?:v|vs)\.?\s+", "", opponent, flags=re.I).strip(" -|·")
+        if not opponent:
+            continue
+        ground = next((re.sub(r"^(?:venue|ground)\s*:?\s*", "", l, flags=re.I) for l in lines
+                       if GROUND_RX.search(l) and not team_re.search(l) and opponent not in l), "")
+        series = next((l for l in lines if SERIES_RX.search(l) and not team_re.search(l) and opponent not in l
+                       and l != ground and not _date(l)), "")
+        key = (d, t[0] if t else "99")
+        if best is None or key < best[0]:
+            when = d.strftime("%a, %b ") + str(d.day) + (f" · {time_txt}" if time_txt else "")
+            best = (key, {"date": d.isoformat(), "when": when, "opponent": opponent, "ground": ground[:80],
+                          "series": series[:80] or it.get("league", ""), "url": it.get("url", "")})
+    return best[1] if best else None
 
 
 if __name__ == "__main__":

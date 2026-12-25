@@ -344,11 +344,12 @@ $("#aboutPhoto").innerHTML = SITE.team_photo
   : `<div class="ph" style="display:grid;place-items:center;min-height:200px;height:100%;text-align:center"><div><span class="ph-tag">Team photo</span><p style="margin:0">Our squad photo is coming soon</p></div></div>`;
 
 // next match (filled in automatically once fixtures are collected)
-const N = DATA.next;
+const N = DATA.next && DATA.next.date >= new Date().toISOString().slice(0, 10) ? DATA.next : null;
 $("#nextMatch").innerHTML = N
   ? `<div class="card"><div class="mc-top"><span class="label">${esc(N.series || "")}</span><span class="label">${esc(N.when || "")}</span></div>
       <div class="mc-teams"><div class="t us">${esc(short)}</div><div></div><div class="t them">v ${esc(team(N.opponent))}</div><div></div></div>
-      ${N.ground ? `<div class="verdict" style="font-weight:500">📍 ${esc(N.ground)}</div>` : ""}</div>`
+      ${N.ground ? `<div class="verdict" style="font-weight:500">📍 ${esc(N.ground)}</div>` : ""}
+      ${safeUrl(N.url) ? `<div style="margin-top:10px"><a href="${esc(N.url)}" target="_blank" rel="noopener" style="font-size:14px">Match page ↗</a></div>` : ""}</div>`
   : `<div class="ph"><span class="ph-tag">Coming up</span>
       <p style="margin:0 0 6px"><b>No match scheduled right now.</b></p>
       <p style="margin:0">Our next fixture will show here once it's announced. Catch up on every game on the <a href="results/">Results</a> page.</p></div>`;

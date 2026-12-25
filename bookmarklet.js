@@ -157,6 +157,55 @@
       sources.push(entry);
     }
 
+    // ---------- upcoming fixtures ----------
+    const DATE_RX = /\b\d{1,2}\/\d{1,2}\/\d{4}\b|\b(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s+\d{1,2},?\s+\d{4}\b|\b\d{1,2}(?:st|nd|rd|th)?\s+(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?,?\s+\d{4}\b/i;
+    const fixtures = [], fixturePages = [], seenFx = new Set();
+    const norm = t => (t || "").replace(/\s+/g, " ").trim();
+    function linesOf(el) {
+      const out = [], tw = el.ownerDocument.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+      while (tw.nextNode()) { const t = norm(tw.currentNode.nodeValue); if (t) out.push(t); }
+      return out;
+    }
+    function spaceOut(doc) {
+      // keep "Jan 2027" and "9:00 AM" apart when they sit in neighbouring boxes
+      const tw = doc.createTreeWalker(doc.body || doc, NodeFilter.SHOW_TEXT);
+      while (tw.nextNode()) tw.currentNode.nodeValue = " " + tw.currentNode.nodeValue + " ";
+      return doc;
+    }
+    function fixtureBlocks(doc, base, league) {
+      spaceOut(doc);
+      let n = 0;
+      for (const el of doc.body ? doc.body.querySelectorAll("*") : []) {
+        if (/^(SCRIPT|STYLE|SELECT|OPTION|NAV|HEADER|FOOTER|TEMPLATE)$/.test(el.tagName)) continue;
+        const t = norm(el.textContent);
+        if (t.length > 700 || !TEAM.test(t) || !DATE_RX.test(t)) continue;
+        if ([...el.children].some(ch => { const u = norm(ch.textContent); return TEAM.test(u) && DATE_RX.test(u); })) continue;
+        if (seenFx.has(t)) continue;
+        seenFx.add(t); n++;
+        const link = el.querySelector('a[href*="viewScorecard"], a[href*="matchId"]');
+        fixtures.push({ league, text: t, lines: linesOf(el).slice(0, 40), url: link ? new URL(link.getAttribute("href"), base).href : "" });
+      }
+      return n;
+    }
+    const thisYear = new Date().getFullYear();
+    for (const src of CFG.sources) {
+      const clubPath = new URL(src.url).pathname.split("/").filter(Boolean)[0];
+      const base = "https://" + location.host + "/" + clubPath + "/fixtures.do?league=0&clubId=" + src.club_id;
+      for (const u of [base, base + "&year=" + thisYear, base + "&year=" + (thisYear + 1)]) {
+        say("Looking for upcoming " + esc(src.league) + " fixtures…");
+        try {
+          const html = await get(u), doc = parse(html);
+          const n = fixtureBlocks(doc, u, src.league);
+          if (fixturePages.length < 6) fixturePages.push({ u: u.replace(/^https:\/\/[^/]+/, ""), found: n, html: slim(html).slice(0, 150000) });
+        } catch (e) { fixturePages.push({ u: u.replace(/^https:\/\/[^/]+/, ""), found: 0, error: String(e.message || e).slice(0, 200) }); }
+        await sleep(350);
+      }
+    }
+    if (/fixtures|schedule/i.test(location.pathname)) {
+      const here0 = CFG.sources.find(s => clubOf(s.url) === clubOf(location.href));
+      fixtureBlocks(parse(document.documentElement.outerHTML), location.href, here0 ? here0.league : "Other");
+    }
+
     const here = clubOf(location.href);
     const hereSrc = CFG.sources.find(s => clubOf(s.url) === here);
     let extra = 0;
@@ -186,13 +235,14 @@
       Object.entries(s.years).sort().map(([y, n]) => y + " → " + n).join(", ")).join("<br>");
     const summary = "Found " + wanted.size + " Squad Eleven matches (" + saved.length + " already saved, " +
       Object.keys(matches).length + " new)." + problems +
-      "<div style='margin-top:6px;font-size:12px;color:#bbb'>Matches listed per year:<br>" + byYear + "</div>";
-    if (!Object.keys(matches).length) {
+      "<div style='margin-top:6px;font-size:12px;color:#bbb'>Matches listed per year:<br>" + byYear +
+      "<br>Fixtures that mention the team: " + fixtures.length + "</div>";
+    if (!Object.keys(matches).length && !fixtures.length) {
       say(summary + "<br><br>Everything is already up to date, so there is nothing to upload." + "<br>" + close);
       return;
     }
 
-    const bundle = { version: 1, generated: new Date().toISOString(), sources, matches };
+    const bundle = { version: 2, generated: new Date().toISOString(), sources, matches, fixtures, fixture_pages: fixturePages };
     const blob = new Blob([JSON.stringify(bundle)], { type: "application/json" });
     const a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
@@ -201,7 +251,7 @@
     a.click();
 
     say(summary + "<br>Saved <b>squad-data.json</b>." +
-      "<br><br>Next: upload it to GitHub and the dashboard updates in about a minute.<br>" +
+      "<br><br>Next: upload it to GitHub and the website updates in about a minute.<br>" +
       "<a href='https://github.com/" + CFG.repo + "/upload/main' target='_blank' rel='noopener' " +
       "style='display:inline-block;margin-top:8px;background:#2ea043;color:#fff;padding:6px 12px;border-radius:8px;text-decoration:none'>Open GitHub upload</a> " + close);
   } catch (e) {
