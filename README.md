@@ -27,6 +27,7 @@ Edit `site.json` on GitHub (pencil icon). Sections appear only once they're fill
 | `tagline` | One line under the team name. Empty = an automatic line about your leagues. |
 | `about` | The club story, a list of paragraphs. The first one also appears on the home page. |
 | `roles` | Club roles on the About page, e.g. `{"role": "Training Coach", "name": "Brooke Shears"}`. Use `"note"` instead of a name for something like "Varies by tournament". |
+| `founders` | Founders, shown first on the About page, a list of names. |
 | `board` | Board of directors, a list of names. |
 | `team_photo` | e.g. `"images/team.jpg"` after uploading the photo into the `images` folder. |
 | `sponsors` | e.g. `[{"name": "Andhra Cafe", "logo": "images/andhra.png", "url": "https://..."}]` |

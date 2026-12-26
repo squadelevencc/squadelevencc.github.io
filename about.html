@@ -277,6 +277,8 @@ a.person:hover { border-color: var(--gold); }
 .person b { display: block; font-size: 17px; line-height: 1.25; }
 .person em { display: block; font-style: normal; font-size: 13px; color: var(--text-2); margin-top: 2px; }
 .board .person::before { background: var(--gold); }
+.founders .person { border-color: var(--gold); }
+.founders .person::before { background: linear-gradient(90deg, var(--orange) 0 50%, var(--gold) 50%); }
 @media (min-width: 1000px) {
   .people { grid-template-columns: repeat(5, 1fr); }
   .person { flex-direction: column; text-align: center; padding: 24px 14px 20px; gap: 12px; }
@@ -311,6 +313,11 @@ a.person:hover { border-color: var(--gold); }
 </section>
 
 <main class="wrap">
+  <div id="foundersBlock" hidden>
+    <h2 class="sec-title">Our <span>founders</span></h2>
+    <div class="people founders" id="founders"></div>
+  </div>
+
   <h2 class="sec-title">How it <span>started</span></h2>
   <div class="story"><div class="card" id="story"></div><div id="photo"></div></div>
 
@@ -375,6 +382,11 @@ if (roles.length) {
   $("#rolesBlock").hidden = false;
   $("#roles").innerHTML = roles.map(r => r.name ? person(r.role, r.name, r.note)
     : person(r.role, r.note || "", "", "C")).join("");
+}
+const founders = (SITE.founders || []).filter(Boolean);
+if (founders.length) {
+  $("#foundersBlock").hidden = false;
+  $("#founders").innerHTML = founders.map(n => person("Founder", n)).join("");
 }
 const board = (SITE.board || []).filter(Boolean);
 if (board.length) {
