@@ -416,6 +416,14 @@ def main():
             "__CLUB__", html.escape(stats["site"].get("club_name") or cfg["team_name"])).replace("__TITLE__", title)
         (SITE / folder).mkdir(exist_ok=True)
         (SITE / folder / "index.html").write_text(page, encoding="utf-8")
+    # About page: story, club roles and board from site.json.
+    roster = sorted({p["name"] for m in matches for p in m["batting"] + m["bowling"]} | {n for m in matches for n in m.get("dnb", [])})
+    about = {"site": stats["site"], "roster": roster, "leagues": sorted({m["league"] for m in matches})}
+    page = (ROOT / "about.html").read_text(encoding="utf-8")
+    page = page.replace("/*__DATA__*/null", json.dumps(about).replace("</", "<\\/")).replace(
+        "__CLUB__", html.escape(stats["site"].get("club_name") or cfg["team_name"]))
+    (SITE / "about").mkdir(exist_ok=True)
+    (SITE / "about" / "index.html").write_text(page, encoding="utf-8")
     # The page used to live at /results/; keep that address working.
     (SITE / "results").mkdir(exist_ok=True)
     (SITE / "results" / "index.html").write_text(
@@ -452,7 +460,7 @@ def main():
         elif src.exists():
             shutil.copy(src, SITE / extra)
 
-    print(f"Built the site (home, squad, matches, stats, update page) with {len(matches)} matches.")
+    print(f"Built the site (home, squad, matches, stats, about, update page) with {len(matches)} matches.")
     for p in problems:
         print("  check:", p)
 

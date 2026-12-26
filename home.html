@@ -211,10 +211,10 @@ footer a { color: var(--on-ink); }
     <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mainNav">Menu</button>
     <nav class="main" id="mainNav" aria-label="Main">
       <a href="./" aria-current="page">Home</a>
+      <a href="about/">About</a>
       <a href="squad/">Squad</a>
       <a href="matches/">Matches</a>
       <a href="stats/">Stats</a>
-      <a href="#about">About</a>
       <a href="#join" data-needs="contact">Join us</a>
     </nav>
   </div>
@@ -275,7 +275,7 @@ footer a { color: var(--on-ink); }
 
   <section class="block" id="about">
     <div class="wrap">
-      <div class="sec-head"><h2>About <span>the club</span></h2></div>
+      <div class="sec-head"><h2>About <span>the club</span></h2><a href="about/">Our story →</a></div>
       <div class="about" id="aboutGrid">
         <div class="card about-text" id="aboutText"></div>
         <div id="aboutPhoto"></div>
@@ -339,8 +339,8 @@ const about = (SITE.about || []).filter(Boolean);
 const lead = [["Captain", SITE.captain], ["Vice-captain", SITE.vice_captain]].filter(x => x[1]);
 const at = DATA.all_time;
 const autoAbout = `${club} has played ${at.p} matches since ${at.since} in the ${DATA.leagues.join(" and ")} competitions, from league T20s and T30s to indoor Quik tournaments, winning ${at.w} of them along the way.`;
-$("#aboutText").innerHTML = (about.length ? about : [autoAbout]).map(p => `<p>${esc(p)}</p>`).join("") +
-  (lead.length ? `<div class="lead">${lead.map(([k, v]) => `<div><small>${k}</small><b>${esc(v)}</b></div>`).join("")}</div>` : "");
+$("#aboutText").innerHTML = (about.length ? about.slice(0, 1) : [autoAbout]).map(p => `<p>${esc(p)}</p>`).join("") +
+  `<p style="margin:14px 0 0"><a href="about/" style="font-weight:600">Read how the club started, and meet the people who run it →</a></p>`;
 $("#aboutPhoto").innerHTML = SITE.team_photo
   ? `<img class="about-photo" src="${esc(SITE.team_photo)}" alt="${esc(club)} team photo">`
   : `<div class="ph" style="display:grid;place-items:center;min-height:200px;height:100%;text-align:center"><div><span class="ph-tag">Team photo</span><p style="margin:0">Our squad photo is coming soon</p></div></div>`;

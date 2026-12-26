@@ -7,6 +7,7 @@ Live at **https://squadelevencc.github.io**
 - `/matches/` fixtures (upcoming games) and results, the season record and recent form (`/results/` forwards here)
 - `/stats/` top run scorers and wicket takers, and the batting, bowling and fielding tables
   (both pages are built from `results.html`)
+- `/about/` the club's story, club roles and board of directors (`about.html`)
 - `/update.html` the page with the **Squad Eleven Update** button (not linked from the site)
 
 ## Updating the stats (after each match, about 1 minute)
@@ -24,8 +25,9 @@ Edit `site.json` on GitHub (pencil icon). Sections appear only once they're fill
 | Field | What it does |
 |---|---|
 | `tagline` | One line under the team name. Empty = an automatic line about your leagues. |
-| `about` | A list of paragraphs, e.g. `["We started in 2024...", "Today we play..."]`. Shows the About section. |
-| `captain`, `vice_captain` | Shown in the About section. |
+| `about` | The club story, a list of paragraphs. The first one also appears on the home page. |
+| `roles` | Club roles on the About page, e.g. `{"role": "Training Coach", "name": "Brooke Shears"}`. Use `"note"` instead of a name for something like "Varies by tournament". |
+| `board` | Board of directors, a list of names. |
 | `team_photo` | e.g. `"images/team.jpg"` after uploading the photo into the `images` folder. |
 | `sponsors` | e.g. `[{"name": "Andhra Cafe", "logo": "images/andhra.png", "url": "https://..."}]` |
 | `contact` | `email`, `whatsapp` (number or link), `join_link` (e.g. a Google Form), `instagram`, `facebook`, `youtube`. Turns on the "Get in touch" band and footer links. |
