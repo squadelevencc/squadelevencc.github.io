@@ -277,6 +277,13 @@ a.person:hover { border-color: var(--gold); }
 .person b { display: block; font-size: 17px; line-height: 1.25; }
 .person em { display: block; font-style: normal; font-size: 13px; color: var(--text-2); margin-top: 2px; }
 .board .person::before { background: var(--gold); }
+.cap-tbl td { padding: 12px 8px; }
+.cap-tbl td.comp { white-space: normal; min-width: 200px; }
+.cap-tbl td.comp small { display: block; color: var(--muted); font-size: 12px; }
+.cap-tbl a.cap { display: inline-flex; align-items: center; gap: 10px; color: var(--text); font-weight: 600; text-decoration: none; }
+.cap-tbl a.cap:hover { color: var(--accent); }
+.cap-tbl .avatar { width: 34px; height: 34px; font-size: 14px; }
+.cap-tbl .also { display: block; font-size: 12px; color: var(--muted); font-weight: 400; margin-top: 2px; }
 .founders .person { border-color: var(--gold); }
 .founders .person::before { background: linear-gradient(90deg, var(--orange) 0 50%, var(--gold) 50%); }
 @media (min-width: 1000px) {
@@ -324,6 +331,12 @@ a.person:hover { border-color: var(--gold); }
   <div id="rolesBlock" hidden>
     <h2 class="sec-title">Club <span>roles</span></h2>
     <div class="people" id="roles"></div>
+  </div>
+
+  <div id="captainsBlock" hidden>
+    <h2 class="sec-title">Tournament <span>captains</span></h2>
+    <p class="sub" style="margin:-8px 0 14px;font-size:14px">The club captain changes from tournament to tournament. Newest first; records are for games they captained.</p>
+    <div class="card" style="padding:6px 18px"><div class="scroll"><table class="cap-tbl" id="captains"></table></div></div>
   </div>
 
   <div id="boardBlock" hidden>
@@ -382,6 +395,15 @@ if (roles.length) {
   $("#rolesBlock").hidden = false;
   $("#roles").innerHTML = roles.map(r => r.name ? person(r.role, r.name, r.note)
     : person(r.role, r.note || "", "", "C")).join("");
+}
+const caps = DATA.captains || [];
+if (caps.length) {
+  $("#captainsBlock").hidden = false;
+  const season = c => { const a = c.first.slice(0, 4), b = c.last.slice(0, 4); return a === b ? a : `${a}–${b.slice(2)}`; };
+  $("#captains").innerHTML = `<thead><tr><th class="l">Tournament</th><th class="l">Captain</th><th>Games</th><th>Won</th><th>Lost</th></tr></thead><tbody>` +
+    caps.map(c => `<tr><td class="l comp">${esc(c.competition)}<small>${esc(c.league)} · ${season(c)}</small></td>
+      <td class="l"><a class="cap" href="../squad/#player=${encodeURIComponent(c.captain)}"><span class="avatar">${esc(initials(c.captain))}</span><span>${esc(c.captain)}${c.others.length ? `<span class="also">Also: ${c.others.map(o => `${esc(o.name)} (${o.games})`).join(", ")}</span>` : ""}</span></a></td>
+      <td>${c.games}</td><td>${c.won}</td><td>${c.lost}</td></tr>`).join("") + `</tbody>`;
 }
 const founders = (SITE.founders || []).filter(Boolean);
 if (founders.length) {

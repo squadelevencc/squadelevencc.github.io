@@ -120,6 +120,10 @@
         let mine = 0;
         for (const c of cards) { if (TEAM.test(c.card)) mine++; entry.found += add(c, src.league); }
         if (entry.pages.length < 80) entry.pages.push({ u: u.replace(/^https:\/\/[^/]+/, ""), links: cards.length, squad: mine });
+        if (!cards.length && !entry.sample) doc.querySelectorAll("script,style,noscript").forEach(x => x.remove());
+        if (!cards.length && !entry.sample)  // keep a peek at a page with no matches, to see what CricClubs showed
+          entry.sample = { u: u.replace(/^https:\/\/[^/]+/, ""), title: (doc.title || "").trim().slice(0, 200),
+            text: ((doc.body && doc.body.innerText) || doc.documentElement.textContent || "").replace(/\s+/g, " ").trim().slice(0, 1500) };
         seriesIds(doc, u, club).forEach(i => ids.add(i));
         return mine;
       };

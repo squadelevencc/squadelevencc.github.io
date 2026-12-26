@@ -218,6 +218,7 @@ footer a { color: var(--on-ink); }
 .phead h2 { font: 400 clamp(32px, 5vw, 48px)/1.05 var(--display); margin: 0; }
 .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
 .tag { font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 4px; background: var(--surface-2); color: var(--text-2); }
+.tag.cap-tag { background: var(--ink); color: var(--gold); box-shadow: inset 0 0 0 1px var(--gold); }
 .kpis { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; margin: 8px 0 22px; }
 .kpi { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 12px 14px; }
 .kpi small { display: block; font-size: 11px; color: var(--text-2); text-transform: uppercase; letter-spacing: .06em; font-weight: 600; }
@@ -462,13 +463,22 @@ function showPlayer(name) {
   const oppRows = Object.entries(opp).map(([o, es]) => ({ o, s: sumUp(es) })).sort((a, b) => b.s.runs - a.s.runs || b.s.wk - a.s.wk).slice(0, 12)
     .map(({ o, s }) => `<tr><td class="l">${esc(o)}</td><td>${s.mat}</td><td>${s.runs}</td><td>${fmt(s.avg)}</td><td>${s.hsText}</td>${bowler ? `<td>${s.wk}</td>` : ""}<td>${s.ct + s.st}</td></tr>`).join("");
   const recent = log.filter(e => e.bat).slice(-25), recentW = log.filter(e => e.bowl).slice(-25);
+  const led = all.filter(m => m.captain === name);
+  const ledBy = {};
+  for (const m of led) (ledBy[m.series || m.league] ??= []).push(m);
+  const capRows = Object.entries(ledBy).map(([comp, ms]) => ({ comp, ms, last: ms.reduce((a, m) => m.date > a ? m.date : a, "") }))
+    .sort((a, b) => b.last.localeCompare(a.last))
+    .map(({ comp, ms }) => `<tr><td class="l">${esc(comp)}</td><td>${ms.length}</td><td>${ms.filter(m => m.result === "W").length}</td><td>${ms.filter(m => m.result === "L").length}</td></tr>`).join("");
+  const capWon = led.filter(m => m.result === "W").length;
 
   v.innerHTML = `<a class="back" href="./">← All players</a>
     <div class="phead"><div class="avatar lg">${esc(initials(name))}</div><div><h2>${esc(name)}</h2>
-      <div class="tags">${lg.map(l => `<span class="tag">${esc(l)}</span>`).join("")}<span class="tag">${yrs.length > 1 ? yrs[0] + "–" + yrs.at(-1) : yrs[0] || ""}</span><span class="tag">${p.mat} matches</span></div></div></div>
+      <div class="tags">${lg.map(l => `<span class="tag">${esc(l)}</span>`).join("")}<span class="tag">${yrs.length > 1 ? yrs[0] + "–" + yrs.at(-1) : yrs[0] || ""}</span><span class="tag">${p.mat} matches</span>${led.length ? `<span class="tag cap-tag">Captain · ${led.length} match${led.length === 1 ? "" : "es"}, ${capWon} won</span>` : ""}</div></div></div>
     ${batter ? `<div class="sec-label">Batting</div><section class="kpis">${tile("Runs", c.runs, `${c.inn} innings`)}${tile("Average", fmt(c.avg), `${c.no} not out`)}${tile("Strike rate", fmt(c.sr, 0))}${tile("High score", c.hsText)}${tile("50s / 100s", `${c.f50} / ${c.f100}`)}${tile("4s / 6s", `${c.f4} / ${c.f6}`)}</section>` : ""}
     <div class="sec-label">${bowler ? "Bowling & fielding" : "Fielding"}</div>
     <section class="kpis">${bowler ? tile("Wickets", c.wk, `${overs(c.bb)} overs`) + tile("Best", c.bestText) + tile("Economy", fmt(c.econ, 2)) + tile("Bowl avg", fmt(c.bavg)) : ""}${tile("Catches", c.ct)}${bowler ? tile("Stumpings / run outs", `${c.st} / ${c.ro}`) : tile("Stumpings", c.st) + tile("Run outs", c.ro)}</section>
+    ${led.length ? `<div class="card"><h3>As captain</h3><div class="sub">${led.length} matches as captain · ${capWon} won · ${led.filter(m => m.result === "L").length} lost${led.length - capWon - led.filter(m => m.result === "L").length ? ` · ${led.length - capWon - led.filter(m => m.result === "L").length} no result` : ""}</div>
+      <div class="scroll"><table><thead><tr><th class="l">Tournament</th><th>Games</th><th>Won</th><th>Lost</th></tr></thead><tbody>${capRows}</tbody></table></div></div>` : ""}
     <div class="card"><h3>Season by season</h3><div class="scroll"><table><thead><tr><th class="l">Season</th><th class="l">League</th><th>M</th><th>Inn</th><th>Runs</th><th>HS</th><th>Avg</th><th>SR</th>${bowler ? "<th>Overs</th><th>Wkts</th><th>Best</th><th>Econ</th>" : ""}<th>Ct</th></tr></thead><tbody>${seasonRows}</tbody></table></div></div>
     <div class="${batter && bowler ? "grid2" : ""}">
       ${batter ? `<div class="card"><h3>Runs per innings</h3><div class="sub">Last ${recent.length} innings, oldest → newest · gold line = average (${fmt(c.avg)})</div><svg class="cols" id="pcRuns"></svg></div>` : ""}

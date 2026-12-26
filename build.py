@@ -116,14 +116,18 @@ def total_from_row(text, runs):
 def parse_tables(soup, team_re):
     """Returns our batting rows, our bowling rows, the opponent's dismissal texts and innings totals."""
     batting, bowling, opp_dismissals = [], [], []
-    totals, dnb, keeper = {}, [], None
+    totals, dnb, keeper, captain = {}, [], None, None
     for t in soup.find_all(string=re.compile(r"did not bat", re.I)):
         el = t.parent
         txt = ws(el.get_text(" "))
         team_el = el.find_previous(string=re.compile(r"innings", re.I))
         if team_el and team_re.search(ws(team_el)):
             names = re.sub(r"^.*?did not bat\s*:?", "", txt, flags=re.I)
-            dnb += [clean_name(n) for n in re.split(r",|;", names) if clean_name(n)]
+            for n in re.split(r",|;", names):
+                if clean_name(n):
+                    dnb.append(clean_name(n))
+                    if "*" in n:  # CricClubs marks the captain with *
+                        captain = clean_name(n)
     seen = set()
     last_batting_is_us = None
     for table in soup.find_all("table"):
@@ -161,6 +165,10 @@ def parse_tables(soup, team_re):
                 if is_us and "†" in cells[0].get_text(" "):
                     keeper = player_name(cells[0], dis)
                 if is_us:
+                    nm = cells[0].find("b") or cells[0].find("a")
+                    if nm is not None and "*" in nm.get_text(" "):  # CricClubs marks the captain with *
+                        captain = player_name(cells[0], dis)
+                if is_us:
                     batting.append({
                         "name": player_name(cells[0], dis), "r": int(runs), "b": int(balls),
                         "f4": int(from_end(header, r, "4s") or 0),
@@ -184,7 +192,7 @@ def parse_tables(soup, team_re):
                     continue
                 bowling.append({"name": name, "o": o, "m": int(from_end(header, r, "M") or 0),
                                 "r": int(runs), "w": int(w)})
-    return batting, bowling, opp_dismissals, totals, list(dict.fromkeys(dnb)), keeper
+    return batting, bowling, opp_dismissals, totals, list(dict.fromkeys(dnb)), keeper, captain
 
 
 def resolve(abbr, roster):
@@ -324,7 +332,7 @@ def parse_match(key, meta, team_re):
                 series = ws(line)
                 break
 
-    batting, bowling, opp_dis, totals, dnb, keeper = parse_tables(soup, team_re)
+    batting, bowling, opp_dis, totals, dnb, keeper, captain = parse_tables(soup, team_re)
     if not scores:
         # Header shows "Team 126/10 20 /20 ov"; the batting tables' Total rows are the fallback.
         found = []
@@ -338,7 +346,7 @@ def parse_match(key, meta, team_re):
         "series": series, "date": date, "opponent": opponent,
         "batted_first": us_idx == 0, "result": result, "margin": margin,
         "us": scores[us_idx], "them": scores[1 - us_idx],
-        "batting": batting, "bowling": bowling, "dnb": dnb, "_opp_dis": opp_dis, "_keeper": keeper,
+        "batting": batting, "bowling": bowling, "dnb": dnb, "_opp_dis": opp_dis, "_keeper": keeper, "_captain": captain,
     }
 
 
@@ -359,7 +367,28 @@ def tidy_names(matches):
     for m in matches:
         squad = [p["name"] for p in m["batting"] + m["bowling"]] + m["dnb"]
         keeper = m.pop("_keeper", None)
+        cap = m.pop("_captain", None)
+        m["captain"] = show.get(cap.lower(), cap.title() if cap.isupper() else cap) if cap else None
         m["fielding"] = fielding(m.pop("_opp_dis", []), roster, squad, show.get(keeper.lower(), keeper) if keeper else None)
+
+
+def tournament_captains(matches):
+    """Each competition's main captain (whoever led most of its games), newest competition first."""
+    groups = collections.defaultdict(list)
+    for m in matches:
+        groups[m["series"] or m["league"]].append(m)
+    out = []
+    for comp, ms in groups.items():
+        led = collections.Counter(m["captain"] for m in ms if m.get("captain"))
+        if not led:
+            continue
+        name, games = led.most_common(1)[0]
+        mine = [m for m in ms if m.get("captain") == name]
+        out.append({"competition": comp, "league": ms[0]["league"], "last": max(m["date"] for m in ms),
+                    "first": min(m["date"] for m in ms), "captain": name, "games": games,
+                    "won": sum(m["result"] == "W" for m in mine), "lost": sum(m["result"] == "L" for m in mine),
+                    "others": [{"name": n, "games": g} for n, g in led.most_common() if n != name]})
+    return sorted(out, key=lambda c: c["last"], reverse=True)
 
 
 def bookmarklet(cfg):
@@ -418,7 +447,8 @@ def main():
         (SITE / folder / "index.html").write_text(page, encoding="utf-8")
     # About page: story, club roles and board from site.json.
     roster = sorted({p["name"] for m in matches for p in m["batting"] + m["bowling"]} | {n for m in matches for n in m.get("dnb", [])})
-    about = {"site": stats["site"], "roster": roster, "leagues": sorted({m["league"] for m in matches})}
+    about = {"site": stats["site"], "roster": roster, "leagues": sorted({m["league"] for m in matches}),
+             "captains": tournament_captains(matches)}
     page = (ROOT / "about.html").read_text(encoding="utf-8")
     page = page.replace("/*__DATA__*/null", json.dumps(about).replace("</", "<\\/")).replace(
         "__CLUB__", html.escape(stats["site"].get("club_name") or cfg["team_name"]))
